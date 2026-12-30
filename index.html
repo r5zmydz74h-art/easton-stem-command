@@ -2,15 +2,1128 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="build" content="esc-2026-12-30-v2">
 <title>Easton's STEM Command</title>
-<style>body{font-family:system-ui;background:#0b1220;color:#e2e8f0;text-align:center;padding:20px}h1{color:#38bdf8}.card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:20px;margin:10px auto;max-width:300px;cursor:pointer}</style>
+<style>
+:root{
+  --bg:#070b16; --bg2:#0b1222; --panel:#101a2e; --panel2:#14213a; --line:#22314f;
+  --text:#e6edf8; --muted:#93a3bf; --cyan:#38d6ff; --violet:#9b7bff; --green:#3ee08f;
+  --red:#ff5d73; --gold:#ffc857; --orange:#ff9f43;
+  --r:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(155,123,255,.16), transparent 60%),
+    radial-gradient(800px 500px at -10% 10%, rgba(56,214,255,.13), transparent 60%),
+    var(--bg);
+  color:var(--text); min-height:100vh; line-height:1.45;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 60px}
+header.top{
+  position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+  background:rgba(7,11,22,.82);border-bottom:1px solid var(--line);
+}
+.topin{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06101f;font-weight:900;box-shadow:0 0 18px rgba(56,214,255,.35)}
+.brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:1.5px;font-size:10px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill b{color:var(--cyan)}
+.pill.gold b{color:var(--gold)}
+.pill.fire b{color:var(--orange)}
+.lvlbar{flex-basis:100%;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.bar{flex:1;height:9px;background:#0a1120;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .45s ease;border-radius:99px}
+nav.tabs{display:flex;gap:6px;margin:16px 0 18px;overflow-x:auto;padding-bottom:4px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:9px 14px;font-weight:700;white-space:nowrap}
+.tab.on{color:#06101f;background:linear-gradient(135deg,var(--cyan),#7cc8ff);border-color:transparent}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.g2,.g4{grid-template-columns:1fr}.hud{margin-left:0}}
+h1,h2,h3{margin:0 0 8px}
+h2{font-size:22px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.topic{text-align:left;border:1px solid var(--line);border-radius:var(--r);padding:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  color:var(--text);transition:transform .15s,border-color .15s;position:relative;overflow:hidden}
+.topic:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.topic .ico{font-size:30px}
+.topic h3{margin-top:6px;font-size:18px}
+.topic .glow{position:absolute;inset:auto -30px -40px auto;width:120px;height:120px;border-radius:50%;filter:blur(30px);opacity:.35}
+.mbar{height:7px;background:#0a1120;border-radius:99px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.mbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan))}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 16px;font-weight:800;min-height:44px}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06101f;border-color:transparent}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--orange));color:#1b1200;border-color:transparent}
+.btn.danger{border-color:#5a2433;color:#ffb3be}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{font-size:17px;padding:14px 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tag{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.tag.t1{color:var(--green);border-color:#1f5a40}
+.tag.t2{color:var(--gold);border-color:#6a5420}
+.tag.t3{color:#ff8fa0;border-color:#6a2433}
+.prompt{font-size:19px;font-weight:650;margin:6px 0 14px;white-space:pre-wrap}
+pre.code{background:#060a14;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:10px;padding:12px 14px;overflow:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;margin:0 0 14px;white-space:pre}
+.choices{display:grid;gap:10px}
+@media (min-width:640px){.choices.two{grid-template-columns:1fr 1fr}}
+.choice{text-align:left;background:#0c1526;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--text);font-weight:600;min-height:50px;display:flex;gap:10px;align-items:center}
+.choice:hover:not(:disabled){border-color:var(--cyan);background:#101d33}
+.choice .k{width:26px;height:26px;border-radius:8px;background:#16243f;display:grid;place-items:center;font-size:12px;color:var(--muted);flex:none}
+.choice.right{border-color:var(--green);background:rgba(62,224,143,.12)}
+.choice.wrong{border-color:var(--red);background:rgba(255,93,115,.12)}
+.choice:disabled{cursor:default}
+input.num,input.txt,textarea{background:#060a14;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;font-size:17px}
+textarea{min-height:110px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.orderlist{display:grid;gap:8px;margin-bottom:12px}
+.oitem{display:flex;align-items:center;gap:10px;background:#0c1526;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.oitem code{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;white-space:pre-wrap}
+.oitem .n{width:26px;text-align:center;color:var(--muted);font-weight:800}
+.oitem button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
+.oitem.right{border-color:var(--green)}
+.oitem.wrong{border-color:var(--red)}
+.feedback{margin-top:14px;border-radius:12px;padding:13px 15px;border:1px solid var(--line);display:none}
+.feedback.show{display:block}
+.feedback.ok{border-color:#1f5a40;background:rgba(62,224,143,.08)}
+.feedback.bad{border-color:#6a2433;background:rgba(255,93,115,.08)}
+.feedback b.t{display:block;font-size:17px;margin-bottom:4px}
+.overlay{position:fixed;inset:0;background:rgba(3,6,14,.78);display:none;place-items:center;z-index:50;padding:20px}
+.overlay.show{display:grid}
+.banner{text-align:center;padding:30px 26px;border-radius:22px;max-width:440px;width:100%;
+  background:radial-gradient(400px 200px at 50% 0%, rgba(255,200,87,.25), transparent 70%), linear-gradient(180deg,#16233f,#0c1426);
+  border:1px solid #3a4d78;box-shadow:0 0 60px rgba(56,214,255,.25);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.banner h2{font-size:34px;letter-spacing:2px;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.lab{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+canvas{width:100%;height:auto;display:block;background:#060a14;border:1px solid var(--line);border-radius:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:9px 13px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--cyan);color:#06101f}
+.bits{display:flex;gap:6px;flex-wrap:wrap}
+.bit{width:46px;height:58px;border-radius:10px;border:1px solid var(--line);background:#0c1526;font-weight:900;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bit small{font-size:10px;color:var(--muted);font-weight:600}
+.bit.on{background:linear-gradient(180deg,#1d4d6b,#12324a);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(56,214,255,.3)}
+.prog{display:flex;gap:6px;flex-wrap:wrap;min-height:40px;padding:8px;border:1px dashed var(--line);border-radius:12px}
+.prog span{background:#16243f;border:1px solid #2c3f66;border-radius:8px;padding:4px 9px;font-weight:800;font-size:13px}
+label.f{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:10px 0 5px}
+table.stats{width:100%;border-collapse:collapse;font-size:14px}
+table.stats th,table.stats td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.stats th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kv div{background:#0c1526;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv small{display:block;color:var(--muted);font-size:12px}
+.kv b{font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14213a;border:1px solid var(--cyan);padding:10px 16px;border-radius:12px;z-index:60;display:none;font-weight:700;box-shadow:var(--shadow)}
+.toast.show{display:block}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding:10px;background:#060a14;border:1px solid var(--line);border-radius:12px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.chart .c i{display:block;width:100%;max-width:54px;background:linear-gradient(180deg,var(--cyan),var(--violet));border-radius:6px 6px 0 0}
+.chart .c span{font-size:12px;color:var(--muted)}
+.chart .c b{font-size:12px}
+.hidden{display:none!important}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+</style>
 </head>
 <body>
-<h1>Easton's STEM Command</h1>
-<p>Middle school Tech & STEM — Live on GitHub Pages</p>
-<p>Permanent link below. Updates will appear here automatically.</p>
-<div class="card">Full app loading…</div>
-<p style="margin-top:30px;font-size:0.9rem;color:#94a3b8">Managed by Grok Bot. Progress codes work across sessions.</p>
+<header class="top">
+  <div class="topin">
+    <div class="brand"><div class="logo">SC</div><div>STEM COMMAND<small>EASTON'S MISSION CONTROL</small></div></div>
+    <div class="hud" id="hud"></div>
+    <div class="lvlbar"><span id="lvlText"></span><div class="bar"><i id="lvlFill"></i></div><span id="rankText"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-view="home">🏠 Command Deck</button>
+    <button class="tab" data-view="labs">🧪 Mini-Labs</button>
+    <button class="tab" data-view="progress">📡 Progress &amp; Dada</button>
+  </nav>
+
+  <section id="view-home">
+    <div class="card" style="margin-bottom:14px">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2 id="hello">Welcome, Commander Easton</h2>
+          <div class="muted">Pick a mission. Every <b>8 correct answers</b> = a level up. Prestige unlocks at <b>Level 6</b>.</div>
+        </div>
+        <button class="btn primary big" id="btnMixed">🎲 Mixed Mission</button>
+      </div>
+    </div>
+    <div class="grid g4" id="topicGrid"></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>🏅 Ranks</h3><div class="small muted" id="rankList"></div></div>
+      <div class="card"><h3>⭐ Prestige</h3><div id="prestigeBox" class="small"></div></div>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="hidden">
+    <div class="card">
+      <div class="qhead">
+        <div class="row"><button class="btn" id="btnQuit">← Deck</button><b id="quizTopic"></b></div>
+        <div class="row"><span class="tag" id="quizTier"></span><span class="tag" id="quizType"></span><span class="tag" id="quizCount"></span></div>
+      </div>
+      <div class="prompt" id="qPrompt"></div>
+      <pre class="code hidden" id="qCode"></pre>
+      <div id="qArea"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end">
+        <button class="btn primary big hidden" id="btnNext">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-labs" class="hidden">
+    <div class="card" style="margin-bottom:14px">
+      <h2>🧪 Mini-Labs</h2>
+      <div class="muted">Hands-on experiments. Solve a lab challenge to earn XP. Labs give XP but don't count toward the 8 correct answers for leveling.</div>
+    </div>
+    <div class="grid g2" id="labGrid"></div>
+    <div id="labStage" style="margin-top:14px"></div>
+  </section>
+
+  <section id="view-progress" class="hidden">
+    <div class="grid g2">
+      <div class="card">
+        <h2>📊 Your Stats</h2>
+        <label class="f" for="nameInput">Commander name</label>
+        <input class="txt" id="nameInput" maxlength="20">
+        <div class="kv" id="statKv" style="margin-top:12px"></div>
+        <hr>
+        <table class="stats" id="topicStats"></table>
+      </div>
+      <div class="card">
+        <h2>📨 Send to Dada</h2>
+        <p class="muted small">Sends your progress summary and progress code to Dada by text.</p>
+        <textarea id="summaryText" readonly></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn gold big" id="btnSms">💬 Text Dada</button>
+          <button class="btn" id="btnShare">📤 Share…</button>
+          <button class="btn" id="btnCopySummary">📋 Copy Summary</button>
+        </div>
+        <div class="note" id="smsLinks"></div>
+        <hr>
+        <h3>🔑 Progress Code</h3>
+        <p class="muted small">Copy this code to save your progress somewhere safe. Paste a code below to load it.</p>
+        <textarea id="codeOut" readonly></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn primary" id="btnCopyCode">📋 Copy Progress Code</button><button class="btn" id="btnRefreshCode">↻ Refresh</button></div>
+        <label class="f" for="codeIn">Load a progress code</label>
+        <textarea id="codeIn" placeholder="Paste a progress code here (ESC1.…)"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="btnLoadCode">📥 Load Code</button><span class="small" id="loadMsg"></span></div>
+        <hr>
+        <button class="btn danger" id="btnReset">Reset all progress</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>🕘 Recent Results</h3>
+      <div id="recentList" class="small"></div>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay"><div class="banner" id="banner"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ===================== QUESTION BANK ===================== */
+/* t: tier 1-3. type: mc | num | order. mc: c=choices a=index. num: a=number.
+   order: items listed in the CORRECT order (shuffled when shown). code: optional snippet. */
+const BANK = {
+code: [
+ {t:1,type:"mc",q:"What is a variable in programming?",c:["A named place that stores a value","A type of loop","A computer virus","A screen color"],a:0,e:"A variable is a name that refers to a stored value, like score = 10."},
+ {t:1,type:"num",q:"What value is stored in x after this code runs?",code:"x = 5\nx = x + 3",a:8,e:"x starts at 5, then x + 3 = 8 is stored back into x."},
+ {t:1,type:"mc",q:"Which structure repeats a block of code?",c:["Loop","Variable","Comment","String"],a:0,e:"Loops (for, while, repeat) run code more than once."},
+ {t:1,type:"mc",q:"What does an if statement do?",c:["Runs code only when a condition is true","Repeats code forever","Stores a number","Draws a picture"],a:0,e:"An if statement checks a condition and runs its block only if the condition is true."},
+ {t:1,type:"mc",q:"What is the result of: True AND False?",c:["True","False","Error","None"],a:1,e:"AND is true only when BOTH inputs are true."},
+ {t:1,type:"mc",q:"What is the result of: True OR False?",c:["True","False","Error","Maybe"],a:0,e:"OR is true when at least ONE input is true."},
+ {t:1,type:"mc",q:"What is the result of: NOT True?",c:["True","False","0","Error"],a:1,e:"NOT flips a boolean: NOT True is False."},
+ {t:1,type:"mc",q:"What is debugging?",c:["Finding and fixing errors in code","Deleting all your code","Making the computer faster","Adding more bugs"],a:0,e:"Debugging is the process of locating and fixing mistakes (bugs) in a program."},
+ {t:1,type:"num",q:"How many times does this loop print \"Hi\"?",code:"for i in range(4):\n    print(\"Hi\")",a:4,e:"range(4) gives 0, 1, 2, 3 — four values, so it prints 4 times."},
+ {t:1,type:"mc",q:"Which symbol usually means \"equal to\" in a Python condition?",c:["=","==","=>","!"],a:1,e:"= assigns a value; == compares two values for equality."},
+ {t:1,type:"order",q:"Put these steps for making toast in a logical algorithm order.",items:["Get bread","Put bread in the toaster","Start the toaster","Wait until toast pops up","Take toast out"],e:"An algorithm is a step-by-step procedure; order matters."},
+ {t:1,type:"mc",q:"What does this print?",code:"name = \"Easton\"\nprint(\"Hello, \" + name)",c:["Hello, Easton","Hello, name","name","Error"],a:0,e:"The + joins the text \"Hello, \" with the value of name."},
+ {t:1,type:"num",q:"What does this print?",code:"a = 10\nb = 4\nprint(a - b)",a:6,e:"10 − 4 = 6."},
+ {t:1,type:"mc",q:"A loop that never stops is called a(n)…",c:["Infinite loop","Short loop","Broken variable","Function"],a:0,e:"If a loop's stopping condition never becomes true, it runs forever — an infinite loop."},
+ {t:2,type:"num",q:"What does this print?",code:"total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)",a:10,e:"range(1, 5) is 1, 2, 3, 4. Sum = 10."},
+ {t:2,type:"mc",q:"What does this print?",code:"x = 7\nif x > 10:\n    print(\"big\")\nelif x > 5:\n    print(\"medium\")\nelse:\n    print(\"small\")",c:["big","medium","small","nothing"],a:1,e:"x > 10 is false, but x > 5 is true, so it prints medium."},
+ {t:2,type:"mc",q:"What is the result of: NOT (True AND False)?",c:["True","False","Error","None"],a:0,e:"True AND False is False; NOT False is True."},
+ {t:2,type:"num",q:"What does this print?",code:"count = 0\nwhile count < 5:\n    count = count + 2\nprint(count)",a:6,e:"count goes 0 → 2 → 4 → 6. Now 6 < 5 is false, so it stops and prints 6."},
+ {t:2,type:"mc",q:"What does the % (modulo) operator give you?",c:["The remainder after division","The quotient","A percentage always","Multiplication"],a:0,e:"7 % 3 = 1 because 7 ÷ 3 is 2 remainder 1."},
+ {t:2,type:"num",q:"What does this print?",code:"print(17 % 5)",a:2,e:"17 ÷ 5 = 3 remainder 2."},
+ {t:2,type:"mc",q:"Which condition is True when n is even?",c:["n % 2 == 0","n % 2 == 1","n / 2 == 1","n == 2"],a:0,e:"Even numbers divide by 2 with remainder 0."},
+ {t:2,type:"order",q:"Put the lines in order so the program asks for a number and prints double it.",items:["n = input(\"Enter a number: \")","n = int(n)","double = n * 2","print(double)"],e:"Read input, convert text to an integer, compute, then print."},
+ {t:2,type:"mc",q:"What is a function?",c:["A reusable named block of code","A kind of error","A loop that runs once","A file name"],a:0,e:"Functions package code so you can call it by name, often with inputs (parameters)."},
+ {t:2,type:"num",q:"What does this print?",code:"def triple(n):\n    return n * 3\nprint(triple(4))",a:12,e:"triple(4) returns 4 × 3 = 12."},
+ {t:2,type:"mc",q:"What does this print?",code:"nums = [3, 8, 1]\nprint(nums[1])",c:["3","8","1","Error"],a:1,e:"List indexes start at 0, so nums[1] is the second item, 8."},
+ {t:2,type:"mc",q:"Bug hunt: this should print numbers 1 to 3, but it prints 0 to 2. What is the fix?",code:"for i in range(3):\n    print(i)",c:["print(i + 1)","print(i - 1)","range(0)","Remove the loop"],a:0,e:"range(3) starts at 0. Printing i + 1 gives 1, 2, 3."},
+ {t:2,type:"num",q:"Trace: what is the final value of y?",code:"y = 2\nfor i in range(3):\n    y = y * 2",a:16,e:"y doubles three times: 2 → 4 → 8 → 16."},
+ {t:3,type:"mc",q:"What does this print?",code:"x = 5\nif x > 3 and x < 5:\n    print(\"A\")\nelif x == 5 or x == 6:\n    print(\"B\")\nelse:\n    print(\"C\")",c:["A","B","C","A and B"],a:1,e:"x > 3 and x < 5 is false (5 < 5 is false). x == 5 is true, so B."},
+ {t:3,type:"num",q:"How many times does \"Go\" print?",code:"for i in range(3):\n    for j in range(2):\n        print(\"Go\")",a:6,e:"The inner loop runs 2 times for each of the 3 outer loops: 3 × 2 = 6."},
+ {t:3,type:"num",q:"What does this print?",code:"n = 1\nwhile n < 100:\n    n = n * 3\nprint(n)",a:243,e:"n goes 1 → 3 → 9 → 27 → 81 → 243. 243 is not < 100, so it prints 243."},
+ {t:3,type:"mc",q:"Binary search on a sorted list of 1,000 items needs at most about how many checks?",c:["10","100","500","1000"],a:0,e:"Binary search halves the list each time; 2^10 = 1024, so about 10 checks."},
+ {t:3,type:"order",q:"Order the steps of binary search for a target in a sorted list.",items:["Look at the middle item","If it equals the target, stop: found","If the target is smaller, search the left half","If the target is larger, search the right half","Repeat until found or nothing is left"],e:"Binary search repeatedly halves the search space."},
+ {t:3,type:"mc",q:"What does this print?",code:"s = 0\nfor i in range(10):\n    if i % 2 == 0:\n        s = s + i\nprint(s)",c:["20","25","45","30"],a:0,e:"Even i values: 0+2+4+6+8 = 20."},
+ {t:3,type:"mc",q:"De Morgan's law says NOT (A AND B) equals…",c:["(NOT A) OR (NOT B)","(NOT A) AND (NOT B)","A OR B","NOT A AND B"],a:0,e:"Negating an AND turns it into an OR of the negated parts."},
+ {t:3,type:"num",q:"What does this print?",code:"def mystery(n):\n    if n <= 1:\n        return 1\n    return n * mystery(n - 1)\nprint(mystery(4))",a:24,e:"This is recursion for factorial: 4 × 3 × 2 × 1 = 24."},
+ {t:3,type:"mc",q:"Bug hunt: the loop should stop, but it never does. Why?",code:"i = 0\nwhile i < 5:\n    print(i)",c:["i is never increased","i starts at 0","print is wrong","while can't use <"],a:0,e:"Nothing changes i, so i < 5 stays true forever. Add i = i + 1 inside the loop."},
+ {t:3,type:"num",q:"What does this print?",code:"a = [2, 4, 6, 8]\ntotal = 0\nfor x in a:\n    if x > 3:\n        total = total + x\nprint(total)",a:18,e:"4 + 6 + 8 = 18 (2 is not greater than 3)."},
+ {t:3,type:"mc",q:"Which algorithm sorts by repeatedly swapping neighbors that are out of order?",c:["Bubble sort","Binary search","Linear scan","Recursion"],a:0,e:"Bubble sort compares adjacent pairs and swaps them until the list is sorted."},
+ {t:1,type:"mc",q:"What is an algorithm?",c:["A step-by-step set of instructions to solve a problem","A computer part","A type of battery","A programming error"],a:0,e:"Algorithms are ordered instructions, like a recipe."},
+ {t:1,type:"num",q:"How many times does this repeat?",code:"repeat 6 times:\n    jump",a:6,e:"\"repeat 6 times\" runs the jump exactly 6 times."},
+ {t:2,type:"mc",q:"What does this print?",code:"x = 3\ny = x\nx = 9\nprint(y)",c:["3","9","12","Error"],a:0,e:"y got a copy of x's value (3) before x changed to 9."},
+ {t:2,type:"mc",q:"What is the result of: False OR (NOT False)?",c:["True","False","Error","None"],a:0,e:"NOT False is True; False OR True is True."},
+ {t:3,type:"num",q:"What does this print?",code:"count = 0\nfor i in range(1, 20):\n    if i % 3 == 0:\n        count = count + 1\nprint(count)",a:6,e:"Multiples of 3 from 1 to 19: 3, 6, 9, 12, 15, 18 → 6."},
+ {t:1,type:"order",q:"Order these steps to swap the values of a and b using a temp variable.",items:["temp = a","a = b","b = temp"],e:"Save a first, move b into a, then put the saved value into b."},
+ {t:2,type:"num",q:"What does this print?",code:"print(2 ** 5)",a:32,e:"** means exponent: 2^5 = 32."},
+ {t:3,type:"mc",q:"What does this print?",code:"x = 10\nwhile x > 0:\n    x = x - 3\nprint(x)",c:["-2","0","1","-3"],a:0,e:"x goes 10 → 7 → 4 → 1 → −2. Now −2 > 0 is false, so it prints −2."}
+],
+robo: [
+ {t:1,type:"mc",q:"What is a sensor?",c:["A part that detects information about the surroundings","A part that moves the robot","A battery","A wheel"],a:0,e:"Sensors (distance, light, touch) gather input from the environment."},
+ {t:1,type:"mc",q:"What is an actuator?",c:["A device that makes something move","A device that only senses","A wire","A program"],a:0,e:"Actuators like motors turn electrical energy into motion."},
+ {t:1,type:"mc",q:"Which sensor measures how far away an object is?",c:["Ultrasonic distance sensor","Motor","Gear","Battery"],a:0,e:"Ultrasonic sensors send sound pulses and time the echo to find distance."},
+ {t:1,type:"mc",q:"A touch sensor is most like which human sense?",c:["Touch","Smell","Taste","Hearing"],a:0,e:"Touch (bump) sensors detect contact, like your sense of touch."},
+ {t:1,type:"mc",q:"What do gears mainly do in a robot?",c:["Change speed or torque between rotating parts","Store electricity","Detect light","Cool the motor"],a:0,e:"Gears trade speed for turning force (torque), or the reverse."},
+ {t:1,type:"mc",q:"A small gear drives a larger gear. The larger gear turns…",c:["Slower but with more torque","Faster with less torque","At the same speed","Backwards only"],a:0,e:"A small gear driving a big gear reduces speed and increases torque."},
+ {t:1,type:"mc",q:"On a coordinate grid, which direction does the y-coordinate usually increase?",c:["Up","Right","Down","Left"],a:0,e:"x increases to the right; y increases upward (on a standard math grid)."},
+ {t:1,type:"num",q:"A robot starts at (0, 0) and moves 3 right and 4 up. What is its x-coordinate?",a:3,e:"Moving right changes x: x = 0 + 3 = 3. Its position is (3, 4)."},
+ {t:1,type:"mc",q:"A line-following robot uses which kind of sensor?",c:["Light/reflectance sensor","Temperature sensor","Microphone","Gyroscope only"],a:0,e:"Reflectance sensors tell dark lines from light surfaces."},
+ {t:1,type:"mc",q:"What does a motor convert electrical energy into?",c:["Motion","Light only","Sound only","Data"],a:0,e:"Motors spin, turning electricity into mechanical motion."},
+ {t:1,type:"order",q:"Put the robot sense–think–act cycle in order.",items:["Sensors collect data","Controller processes the data","Controller sends commands","Actuators move the robot"],e:"Robots sense, process, then act — and repeat."},
+ {t:1,type:"mc",q:"A robot faces north and turns right 90°. Which way does it face now?",c:["East","West","South","North"],a:0,e:"Turning right from north faces east."},
+ {t:2,type:"mc",q:"What is a feedback loop?",c:["Using sensor output to adjust the robot's actions","A loop that prints text","A broken wire","A battery charger"],a:0,e:"Feedback compares what is happening to what should happen and corrects it, like a thermostat."},
+ {t:2,type:"mc",q:"A robot is programmed to keep 20 cm from a wall. It measures 12 cm. What should it do?",c:["Move away from the wall","Move closer to the wall","Stop forever","Spin in circles"],a:0,e:"It is too close (12 < 20), so negative feedback moves it away toward 20 cm."},
+ {t:2,type:"num",q:"A gear with 10 teeth drives a gear with 30 teeth. If the small gear turns 6 times, how many times does the big gear turn?",a:2,e:"Gear ratio 30:10 = 3:1, so the big gear turns 6 ÷ 3 = 2 times."},
+ {t:2,type:"num",q:"A robot at (2, 5) moves 4 left and 3 down. What is its new y-coordinate?",a:2,e:"Down decreases y: 5 − 3 = 2. New position is (−2, 2)."},
+ {t:2,type:"mc",q:"A robot faces east. It turns left 90°, then left 90°. Which way does it face?",c:["West","East","North","South"],a:0,e:"East → left → north → left → west."},
+ {t:2,type:"order",q:"A robot faces north at (0,0) and must reach (0,2). Order a correct program.",items:["Move forward 1","Move forward 1","Stop"],e:"Facing north, each forward increases y by 1, so two forwards reach (0, 2)."},
+ {t:2,type:"mc",q:"Which is an example of an open-loop system (no feedback)?",c:["A fan that runs for 10 seconds no matter what","A thermostat","Cruise control","A line-following robot"],a:0,e:"Open-loop systems don't check the result; closed-loop systems use feedback."},
+ {t:2,type:"mc",q:"What does a servo motor do especially well?",c:["Move to and hold a precise angle","Measure temperature","Store programs","Detect sound"],a:0,e:"Servos use feedback to rotate to a commanded position."},
+ {t:2,type:"num",q:"A robot wheel has a circumference of 20 cm. How many cm does it travel in 5 full turns?",a:100,e:"Distance = turns × circumference = 5 × 20 = 100 cm."},
+ {t:2,type:"mc",q:"To turn in place, a two-wheeled robot should…",c:["Spin its wheels in opposite directions","Spin both wheels forward","Stop both wheels","Lift one wheel"],a:0,e:"Opposite wheel directions rotate the robot around its center."},
+ {t:2,type:"mc",q:"A gyroscope sensor measures…",c:["Rotation or turning","Distance to walls","Light color","Battery level"],a:0,e:"Gyroscopes measure angular velocity — how fast something turns."},
+ {t:2,type:"num",q:"Robot starts at (1, 1) facing east. It moves forward 3, turns left, moves forward 2. What is its final x-coordinate?",a:4,e:"Forward east: x 1 → 4. Left turn faces north; forward 2 changes only y. x = 4."},
+ {t:3,type:"mc",q:"In a PID controller, the \"D\" (derivative) term responds to…",c:["How fast the error is changing","The total accumulated error","The current error only","Battery voltage"],a:0,e:"P reacts to current error, I to accumulated error, D to the rate of change of error."},
+ {t:3,type:"num",q:"A 12-tooth gear drives a 36-tooth gear. The small gear spins at 90 RPM. What is the big gear's RPM?",a:30,e:"Ratio 36/12 = 3, so the big gear spins 90 ÷ 3 = 30 RPM."},
+ {t:3,type:"mc",q:"A robot overshoots its target, comes back, overshoots less, and settles. This is called…",c:["Oscillation that dampens out","An open loop","Sensor failure","A gear jam"],a:0,e:"Feedback systems can oscillate around a target; good tuning dampens it quickly."},
+ {t:3,type:"num",q:"Robot at (0,0) facing north. Program: F2, R, F3, R, F2. (F = forward, R = right 90°.) What is the final y-coordinate?",a:0,e:"F2 → (0,2) facing N. R → east, F3 → (3,2). R → south, F2 → (3,0). y = 0."},
+ {t:3,type:"num",q:"Same program: robot at (0,0) facing north; F2, R, F3, R, F2. What is the final x-coordinate?",a:3,e:"It ends at (3, 0), so x = 3."},
+ {t:3,type:"mc",q:"Which path-planning idea explores the closest unvisited squares first, level by level?",c:["Breadth-first search","Random guessing","Bubble sort","Binary counting"],a:0,e:"Breadth-first search spreads outward evenly and finds the shortest path on a grid."},
+ {t:3,type:"order",q:"Order the steps for a robot that stops before hitting a wall.",items:["Read distance sensor","Compare distance to the safe limit","If too close, stop motors","Otherwise keep driving","Repeat"],e:"This is a closed feedback loop: sense, decide, act, repeat."},
+ {t:3,type:"mc",q:"An encoder on a motor tells the robot…",c:["How much the motor shaft has rotated","The room temperature","The color of the floor","Wi-Fi strength"],a:0,e:"Encoders count shaft rotation, so the robot knows distance traveled or wheel speed."},
+ {t:3,type:"num",q:"A robot arm gear train: motor gear 8 teeth → gear 24 teeth → gear 48 teeth (24 drives 48). If the motor turns 12 times, how many times does the last gear turn?",a:2,e:"First stage: 12 × 8/24 = 4. Second stage: 4 × 24/48 = 2."},
+ {t:3,type:"mc",q:"Dead reckoning estimates position by…",c:["Tracking wheel rotations and turns from a start point","Using GPS only","Looking at a map once","Measuring battery"],a:0,e:"Dead reckoning adds up movements; small errors build up over time."},
+ {t:1,type:"mc",q:"Which of these is an actuator?",c:["Motor","Camera","Ultrasonic sensor","Light sensor"],a:0,e:"A motor causes movement, so it is an actuator. The others sense."},
+ {t:1,type:"num",q:"A robot faces south and turns 180°. Which direction does it face? (1=North, 2=East, 3=South, 4=West)",a:1,e:"Turning 180° reverses direction: south → north = 1."},
+ {t:2,type:"mc",q:"Why add a gear reduction to a robot drive motor?",c:["To get more torque for climbing or pushing","To make it sense better","To save code","To charge the battery"],a:0,e:"Reducing speed increases torque, helpful for heavy loads."},
+ {t:2,type:"num",q:"Distance = 340 m/s × time. An ultrasonic echo returns in 0.02 s. Round trip is 0.02 s, so how many meters away is the object?",a:3.4,e:"Sound travels 340 × 0.02 = 6.8 m round trip; one way is half: 3.4 m."},
+ {t:3,type:"num",q:"A proportional controller uses output = Kp × error. If Kp = 3 and error = 4, what is the output?",a:12,e:"3 × 4 = 12."},
+ {t:1,type:"mc",q:"What is the \"controller\" in a robot?",c:["The brain that runs the program and makes decisions","The wheels","The charger","The frame"],a:0,e:"The controller (microcontroller or computer) processes inputs and commands outputs."},
+ {t:2,type:"order",q:"Order a square path: robot repeats a pair of commands 4 times. Put the loop parts in order.",items:["Start loop, count = 0","Move forward one side","Turn right 90°","Add 1 to count","Repeat until count = 4"],e:"Each side is forward + right turn; doing it 4 times draws a square."},
+ {t:3,type:"mc",q:"A line follower zigzags wildly across the line. The most likely cause is…",c:["The correction (gain) is too strong","The battery is full","The line is too dark","The wheels are the same size"],a:0,e:"If corrections are too aggressive, the robot overcorrects and oscillates."}
+],
+elec: [
+ {t:1,type:"mc",q:"What is a circuit?",c:["A closed loop that lets electric current flow","A broken wire","A type of magnet","A battery brand"],a:0,e:"Current flows only when there is a complete closed path."},
+ {t:1,type:"mc",q:"What does a battery provide in a circuit?",c:["Voltage (electrical push)","Resistance","Light","Sound"],a:0,e:"A battery provides voltage, the push that drives current."},
+ {t:1,type:"mc",q:"What unit measures electric current?",c:["Ampere (amp)","Volt","Ohm","Watt"],a:0,e:"Current is measured in amperes; voltage in volts; resistance in ohms."},
+ {t:1,type:"mc",q:"What unit measures resistance?",c:["Ohm","Volt","Amp","Joule"],a:0,e:"Resistance is measured in ohms (Ω)."},
+ {t:1,type:"mc",q:"Ohm's law says…",c:["V = I × R","V = I ÷ R","V = I + R","V = R ÷ I"],a:0,e:"Voltage = current × resistance."},
+ {t:1,type:"num",q:"A circuit has I = 2 A and R = 3 Ω. What is V in volts?",a:6,e:"V = I × R = 2 × 3 = 6 V."},
+ {t:1,type:"mc",q:"What does a switch do?",c:["Opens or closes a circuit","Stores charge","Increases resistance always","Measures current"],a:0,e:"An open switch breaks the loop; a closed switch completes it."},
+ {t:1,type:"mc",q:"LED stands for…",c:["Light-emitting diode","Low energy device","Light electric drive","Long electron diode"],a:0,e:"LEDs emit light and let current flow mainly in one direction."},
+ {t:1,type:"mc",q:"Why put a resistor in series with an LED?",c:["To limit current so the LED isn't damaged","To make it brighter without limit","To store energy","To reverse polarity"],a:0,e:"Without a current-limiting resistor, too much current can burn out an LED."},
+ {t:1,type:"mc",q:"Which material is a good conductor?",c:["Copper","Rubber","Glass","Plastic"],a:0,e:"Metals like copper let electrons flow easily; rubber, glass, and plastic are insulators."},
+ {t:1,type:"mc",q:"In a series circuit, components are connected…",c:["In a single path, one after another","On separate branches","Only in parallel","Without wires"],a:0,e:"Series means one path; if one part breaks, the whole circuit opens."},
+ {t:1,type:"num",q:"Two 4 Ω resistors are in series. What is the total resistance in ohms?",a:8,e:"Series resistances add: 4 + 4 = 8 Ω."},
+ {t:2,type:"num",q:"V = 9 V, R = 3 Ω. What is the current in amps?",a:3,e:"I = V ÷ R = 9 ÷ 3 = 3 A."},
+ {t:2,type:"num",q:"V = 12 V, I = 4 A. What is the resistance in ohms?",a:3,e:"R = V ÷ I = 12 ÷ 4 = 3 Ω."},
+ {t:2,type:"num",q:"Two 6 Ω resistors are in parallel. What is the total resistance in ohms?",a:3,e:"For two equal resistors in parallel, total is half: 6 ÷ 2 = 3 Ω."},
+ {t:2,type:"mc",q:"If one bulb burns out in a parallel circuit, the other bulbs…",c:["Stay lit","All go out","Get dimmer then go out","Explode"],a:0,e:"Parallel branches are independent paths, so others keep working."},
+ {t:2,type:"mc",q:"Adding more resistors in parallel makes the total resistance…",c:["Smaller","Larger","Stay the same","Zero"],a:0,e:"Each parallel branch adds another path for current, lowering total resistance."},
+ {t:2,type:"num",q:"Convert binary 1011 to decimal.",a:11,e:"8 + 0 + 2 + 1 = 11."},
+ {t:2,type:"mc",q:"Convert decimal 6 to binary.",c:["110","101","011","111"],a:0,e:"6 = 4 + 2 = 110 in binary."},
+ {t:2,type:"mc",q:"An AND gate outputs 1 only when…",c:["Both inputs are 1","Either input is 1","Both inputs are 0","The inputs differ"],a:0,e:"AND: 1 AND 1 = 1; otherwise 0."},
+ {t:2,type:"mc",q:"An OR gate with inputs 0 and 1 outputs…",c:["1","0","Both","Nothing"],a:0,e:"OR outputs 1 if at least one input is 1."},
+ {t:2,type:"mc",q:"A NOT gate with input 0 outputs…",c:["1","0","2","Nothing"],a:0,e:"NOT inverts: 0 becomes 1."},
+ {t:2,type:"num",q:"A 9 V battery powers a 3 Ω and a 6 Ω resistor in series. What is the current in amps?",a:1,e:"Total R = 9 Ω. I = 9 V ÷ 9 Ω = 1 A."},
+ {t:2,type:"order",q:"Order the steps to find current in a series circuit with two resistors.",items:["Add the resistances to get total R","Write down the battery voltage V","Divide I = V ÷ R","Check units (volts, ohms, amps)"],e:"Find total resistance first, then apply Ohm's law."},
+ {t:3,type:"num",q:"A 3 Ω and a 6 Ω resistor are in parallel. What is the total resistance in ohms?",a:2,e:"1/R = 1/3 + 1/6 = 1/2, so R = 2 Ω."},
+ {t:3,type:"num",q:"An LED needs 2 V and 20 mA (0.02 A). With a 5 V supply, what resistor (ohms) is needed in series?",a:150,e:"Resistor voltage = 5 − 2 = 3 V. R = 3 ÷ 0.02 = 150 Ω."},
+ {t:3,type:"mc",q:"An XOR gate outputs 1 when…",c:["The inputs are different","The inputs are the same","Both are 1","Both are 0"],a:0,e:"XOR (exclusive OR) is 1 only when exactly one input is 1."},
+ {t:3,type:"mc",q:"A NAND gate with inputs 1 and 1 outputs…",c:["0","1","2","Undefined"],a:0,e:"NAND is NOT AND: 1 AND 1 = 1, inverted to 0."},
+ {t:3,type:"num",q:"Convert binary 11010 to decimal.",a:26,e:"16 + 8 + 0 + 2 + 0 = 26."},
+ {t:3,type:"num",q:"A resistor has 6 V across it and 0.5 A through it. What power in watts does it use? (P = V × I)",a:3,e:"P = V × I = 6 × 0.5 = 3 W."},
+ {t:3,type:"mc",q:"In a series circuit, the current through each component is…",c:["The same","Different for each","Zero","Doubled each time"],a:0,e:"Series: same current everywhere; voltages add up. Parallel: same voltage across branches."},
+ {t:3,type:"num",q:"Three 9 Ω resistors are in parallel. Total resistance in ohms?",a:3,e:"Equal resistors in parallel: R/n = 9/3 = 3 Ω."},
+ {t:3,type:"num",q:"12 V across two series resistors, 2 Ω and 4 Ω. What voltage is across the 4 Ω resistor?",a:8,e:"Total 6 Ω, I = 2 A. V = I × R = 2 × 4 = 8 V."},
+ {t:3,type:"mc",q:"Which gate outputs 0 only when both inputs are 1?",c:["NAND","AND","OR","XOR"],a:0,e:"NAND is the inverse of AND, so it is 0 only for inputs 1, 1."},
+ {t:1,type:"mc",q:"What is voltage best described as?",c:["The push that moves electric charges","The flow of charges","Opposition to flow","Stored light"],a:0,e:"Voltage is the potential difference — the push. Current is the flow."},
+ {t:1,type:"num",q:"Convert binary 100 to decimal.",a:4,e:"Binary 100 = 4."},
+ {t:2,type:"mc",q:"If resistance increases while voltage stays the same, current…",c:["Decreases","Increases","Stays the same","Becomes voltage"],a:0,e:"I = V ÷ R, so larger R means smaller I."},
+ {t:2,type:"num",q:"Convert decimal 13 to binary, then type the binary digits as a number (e.g., 101).",a:1101,e:"13 = 8 + 4 + 1 = 1101."},
+ {t:3,type:"order",q:"Order these resistor combinations from LOWEST to HIGHEST total resistance.",items:["Two 4 Ω resistors in parallel","One 4 Ω resistor","Two 4 Ω resistors in series","Three 4 Ω resistors in series"],e:"Parallel pair = 2 Ω; single = 4 Ω; two series = 8 Ω; three series = 12 Ω."},
+ {t:1,type:"mc",q:"What happens to a circuit if a wire is cut?",c:["Current stops flowing","Current doubles","Nothing","Voltage disappears from the battery"],a:0,e:"A cut wire opens the circuit, so current can't flow."},
+ {t:2,type:"mc",q:"A multimeter set to measure voltage should be connected…",c:["In parallel across the component","In series in the loop","To the switch only","Nowhere"],a:0,e:"Voltmeters measure across components (parallel); ammeters go in series."},
+ {t:3,type:"num",q:"A 4 Ω resistor in series with a parallel pair of two 4 Ω resistors. Total resistance in ohms?",a:6,e:"Parallel pair = 2 Ω, plus 4 Ω in series = 6 Ω."}
+],
+data: [
+ {t:1,type:"num",q:"What comes next? 2, 4, 6, 8, __",a:10,e:"Add 2 each time."},
+ {t:1,type:"num",q:"What comes next? 5, 10, 15, 20, __",a:25,e:"Add 5 each time."},
+ {t:1,type:"num",q:"What comes next? 1, 2, 4, 8, __",a:16,e:"Double each time."},
+ {t:1,type:"num",q:"Find the mean (average) of 4, 6, 8.",a:6,e:"(4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6."},
+ {t:1,type:"num",q:"Find the median of 3, 9, 5.",a:5,e:"Order them: 3, 5, 9. The middle is 5."},
+ {t:1,type:"num",q:"Find the mode of 2, 3, 3, 5, 7.",a:3,e:"The mode is the value that appears most often: 3."},
+ {t:1,type:"mc",q:"A fair coin is flipped. What is the probability of heads?",c:["1/2","1/4","1","0"],a:0,e:"Two equally likely outcomes, one is heads: 1/2."},
+ {t:1,type:"mc",q:"On a bar graph, what does the height of a bar show?",c:["The value for that category","The color","The time of day always","Nothing"],a:0,e:"Taller bars mean larger values."},
+ {t:1,type:"mc",q:"Convert binary 10 to decimal.",c:["2","10","1","3"],a:0,e:"Binary 10 = 2."},
+ {t:1,type:"num",q:"The ratio of cats to dogs is 3:2. If there are 6 cats, how many dogs?",a:4,e:"3:2 scaled by 2 is 6:4, so 4 dogs."},
+ {t:1,type:"mc",q:"A line graph that goes up from left to right shows values that are…",c:["Increasing","Decreasing","Constant","Random"],a:0,e:"An upward slope means the value is increasing."},
+ {t:1,type:"num",q:"What comes next? 20, 17, 14, 11, __",a:8,e:"Subtract 3 each time."},
+ {t:2,type:"num",q:"Find the mean of 5, 7, 9, 11.",a:8,e:"Sum = 32; 32 ÷ 4 = 8."},
+ {t:2,type:"num",q:"Find the median of 12, 3, 7, 9, 20.",a:9,e:"Ordered: 3, 7, 9, 12, 20. Middle is 9."},
+ {t:2,type:"num",q:"Find the median of 2, 4, 6, 8.",a:5,e:"Even count: average the two middle values (4 + 6) ÷ 2 = 5."},
+ {t:2,type:"mc",q:"A standard die is rolled. Probability of rolling a number greater than 4?",c:["1/3","1/6","1/2","2/3"],a:0,e:"5 and 6 are greater than 4: 2 out of 6 = 1/3."},
+ {t:2,type:"num",q:"What comes next? 1, 1, 2, 3, 5, 8, __",a:13,e:"Fibonacci: each term is the sum of the two before it. 5 + 8 = 13."},
+ {t:2,type:"num",q:"What comes next? 1, 4, 9, 16, __",a:25,e:"Square numbers: 1², 2², 3², 4², 5² = 25."},
+ {t:2,type:"num",q:"Convert binary 1111 to decimal.",a:15,e:"8 + 4 + 2 + 1 = 15."},
+ {t:2,type:"mc",q:"A map scale is 1 cm : 5 km. A road is 4 cm on the map. How long is it?",c:["20 km","9 km","1.25 km","5 km"],a:0,e:"4 × 5 = 20 km."},
+ {t:2,type:"mc",q:"Which average is most affected by one extremely large value?",c:["Mean","Median","Mode","Range"],a:0,e:"The mean uses every value, so an outlier pulls it strongly. Median is more resistant."},
+ {t:2,type:"num",q:"The range of 4, 15, 9, 2 is?",a:13,e:"Range = max − min = 15 − 2 = 13."},
+ {t:2,type:"order",q:"Order the steps to find the median of a data set.",items:["Sort the values from least to greatest","Count how many values there are","If odd count, pick the middle value","If even count, average the two middle values"],e:"Median requires ordered data."},
+ {t:2,type:"num",q:"A bag has 3 red and 7 blue marbles. Probability of red as a fraction: type the numerator if the denominator is 10.",a:3,e:"3 red out of 10 total = 3/10, numerator 3."},
+ {t:3,type:"num",q:"What comes next? 2, 6, 12, 20, 30, __",a:42,e:"Differences are 4, 6, 8, 10, so next difference is 12: 30 + 12 = 42. (n × (n+1))"},
+ {t:3,type:"num",q:"What comes next? 3, 5, 9, 17, 33, __",a:65,e:"Each term is ×2 − 1: 33 × 2 − 1 = 65."},
+ {t:3,type:"num",q:"Scores: 80, 90, 100, and one missing score. The mean of all four is 85. What is the missing score?",a:70,e:"Total needed = 85 × 4 = 340. 340 − (80 + 90 + 100) = 70."},
+ {t:3,type:"mc",q:"Two fair coins are flipped. Probability of exactly two heads?",c:["1/4","1/2","1/3","3/4"],a:0,e:"Outcomes HH, HT, TH, TT are equally likely: 1/4."},
+ {t:3,type:"num",q:"Convert binary 101101 to decimal.",a:45,e:"32 + 0 + 8 + 4 + 0 + 1 = 45."},
+ {t:3,type:"num",q:"Convert decimal 50 to binary, typed as digits.",a:110010,e:"50 = 32 + 16 + 2 = 110010."},
+ {t:3,type:"mc",q:"A spinner has 8 equal sections, 3 red. You spin twice. Probability of red both times?",c:["9/64","3/8","6/8","1/64"],a:0,e:"Independent events multiply: 3/8 × 3/8 = 9/64."},
+ {t:3,type:"num",q:"The ratio of boys to girls is 5:3. There are 40 students. How many are girls?",a:15,e:"5 + 3 = 8 parts; 40 ÷ 8 = 5 per part; girls = 3 × 5 = 15."},
+ {t:3,type:"mc",q:"Data set: 1, 2, 2, 3, 100. Which statement is true?",c:["The mean is much larger than the median","The median is larger than the mean","Mean equals median","Mode is 100"],a:0,e:"Mean = 108/5 = 21.6; median = 2. The outlier 100 inflates the mean."},
+ {t:3,type:"order",q:"Order these binary numbers from SMALLEST to LARGEST.",items:["101","110","1011","1100","10001"],e:"Decimal values: 5, 6, 11, 12, 17."},
+ {t:3,type:"num",q:"A line on a graph passes through (0, 2) and (3, 11). What is its slope?",a:3,e:"Slope = rise/run = (11 − 2) ÷ (3 − 0) = 9 ÷ 3 = 3."},
+ {t:1,type:"mc",q:"What is the mode of a data set?",c:["The most frequent value","The middle value","The average","The largest value"],a:0,e:"Mode = most frequent; median = middle; mean = average."},
+ {t:1,type:"num",q:"What comes next? 100, 90, 80, 70, __",a:60,e:"Subtract 10 each time."},
+ {t:2,type:"mc",q:"A pictograph uses one icon to represent 4 books. 6 icons means how many books?",c:["24","10","6","4"],a:0,e:"6 × 4 = 24 books."},
+ {t:2,type:"num",q:"Find the mean of 10, 20, 30, 40, 50.",a:30,e:"Sum = 150; 150 ÷ 5 = 30."},
+ {t:3,type:"mc",q:"In a class, the probability of picking a student who plays chess is 0.3. Out of 50 students, about how many play chess?",c:["15","3","30","20"],a:0,e:"0.3 × 50 = 15."},
+ {t:3,type:"num",q:"What comes next? 1, 3, 7, 15, 31, __",a:63,e:"Each term is ×2 + 1: 31 × 2 + 1 = 63."},
+ {t:2,type:"mc",q:"Which graph is best for showing how temperature changes over a day?",c:["Line graph","Pie chart","Pictograph of categories","Venn diagram"],a:0,e:"Line graphs show change over time."}
+]
+};
+const TOPICS = {
+  code:{name:"Code Logic",icon:"💻",color:"#38d6ff",desc:"Variables, loops, conditionals, boolean logic, debugging, algorithms"},
+  robo:{name:"Robotics",icon:"🤖",color:"#9b7bff",desc:"Sensors, actuators, gears, feedback loops, paths & coordinates"},
+  elec:{name:"Electronics",icon:"⚡",color:"#ffc857",desc:"Circuits, Ohm's law, series/parallel, LEDs, binary & logic gates"},
+  data:{name:"Data & Patterns",icon:"📊",color:"#3ee08f",desc:"Sequences, graphs, mean/median/mode, probability, ratios, binary"}
+};
+const TOPIC_KEYS = ["code","robo","elec","data"];
+
+/* ===================== STATE ===================== */
+const SAVE_KEY = "eastonStemCommand.v2";
+const DADA_PHONE = "+12538831257";
+const LEVEL_EVERY = 8;
+const PRESTIGE_LEVEL = 6;
+const WRONG_LOSS = 0.07;
+const RANKS = [
+  [1,"Rookie"],[2,"Cadet"],[3,"Scout"],[4,"Operator"],[5,"Specialist"],[6,"Commander"],
+  [8,"Elite"],[10,"Champion"],[13,"Master"],[16,"Legend"],[20,"Mythic"]
+];
+function freshState(){
+  const topics = {};
+  TOPIC_KEYS.forEach(k=>topics[k]={correct:0,answered:0});
+  return {v:2,name:"Easton",xp:0,totalXpEarned:0,levelCorrect:0,prestige:0,streak:0,bestStreak:0,
+    totalCorrect:0,totalAnswered:0,topics,labs:{circuit:0,robot:0,logic:0,pattern:0},labXp:0,
+    recent:[],session:{correct:0,answered:0,xpStart:0,started:Date.now()}};
+}
+let S = freshState();
+function load(){
+  try{ const raw = localStorage.getItem(SAVE_KEY); if(raw){ S = sanitize(JSON.parse(raw)); } }catch(e){}
+  S.session = {correct:0,answered:0,xpStart:S.xp,started:Date.now()};
+}
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+function num(x,d){ x = Number(x); return Number.isFinite(x) && x >= 0 ? x : d; }
+function sanitize(o){
+  const f = freshState();
+  if(!o || typeof o !== "object") return f;
+  f.name = typeof o.name === "string" && o.name.trim() ? o.name.trim().slice(0,20) : "Easton";
+  ["xp","totalXpEarned","levelCorrect","prestige","streak","bestStreak","totalCorrect","totalAnswered","labXp"].forEach(k=>f[k]=num(o[k],0));
+  f.xp = Math.round(f.xp);
+  TOPIC_KEYS.forEach(k=>{ if(o.topics && o.topics[k]){ f.topics[k].correct=num(o.topics[k].correct,0); f.topics[k].answered=num(o.topics[k].answered,0);} });
+  if(o.labs) Object.keys(f.labs).forEach(k=>f.labs[k]=num(o.labs[k],0));
+  if(Array.isArray(o.recent)) f.recent = o.recent.slice(-20);
+  return f;
+}
+const level = () => 1 + Math.floor(S.levelCorrect / LEVEL_EVERY);
+const levelProgress = () => S.levelCorrect % LEVEL_EVERY;
+function rankFor(l){ let r = RANKS[0][1]; for(const [lv,n] of RANKS){ if(l >= lv) r = n; } return r; }
+function prestigeMult(){ return 1 + 0.25 * S.prestige; }
+function masteryLevel(k){ return 1 + Math.floor(S.topics[k].correct / 6); }
+
+/* ===================== PROGRESS CODE ===================== */
+function checksum(str){
+  let h = 0x811c9dc5;
+  for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36);
+}
+function b64encode(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = ""; bytes.forEach(b=>bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64decode(b){
+  b = b.replace(/-/g,"+").replace(/_/g,"/");
+  while(b.length % 4) b += "=";
+  const bin = atob(b);
+  const bytes = Uint8Array.from(bin, c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function exportCode(){
+  const p = {v:2,n:S.name,x:S.xp,tx:S.totalXpEarned,lc:S.levelCorrect,p:S.prestige,s:S.streak,bs:S.bestStreak,
+    tc:S.totalCorrect,ta:S.totalAnswered,lx:S.labXp,
+    t:TOPIC_KEYS.map(k=>[S.topics[k].correct,S.topics[k].answered]),
+    l:[S.labs.circuit,S.labs.robot,S.labs.logic,S.labs.pattern]};
+  const json = JSON.stringify(p);
+  const body = b64encode(json);
+  return "ESC1." + body + "." + checksum(json);
+}
+function importCode(code){
+  code = String(code||"").trim().replace(/\s+/g,"");
+  const m = code.match(/ESC1\.([A-Za-z0-9\-_]+)\.([a-z0-9]+)/);
+  if(!m) throw new Error("That doesn't look like a progress code (it should start with ESC1.).");
+  let json;
+  try{ json = b64decode(m[1]); }catch(e){ throw new Error("The code is damaged and couldn't be read."); }
+  if(checksum(json) !== m[2]) throw new Error("Checksum failed — the code may be mistyped or incomplete.");
+  const p = JSON.parse(json);
+  const topics = {};
+  TOPIC_KEYS.forEach((k,i)=>{ const a = (p.t && p.t[i]) || [0,0]; topics[k] = {correct:a[0],answered:a[1]}; });
+  const l = p.l || [0,0,0,0];
+  return sanitize({name:p.n,xp:p.x,totalXpEarned:p.tx,levelCorrect:p.lc,prestige:p.p,streak:p.s,bestStreak:p.bs,
+    totalCorrect:p.tc,totalAnswered:p.ta,labXp:p.lx,topics,labs:{circuit:l[0],robot:l[1],logic:l[2],pattern:l[3]},recent:S.recent});
+}
+
+/* ===================== UI HELPERS ===================== */
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+let toastTimer;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2200); }
+function showView(v){
+  ["home","quiz","labs","progress"].forEach(x=>$("view-"+x).classList.toggle("hidden", x!==v));
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.view===v || (v==="quiz" && b.dataset.view==="home")));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(v==="home") renderHome();
+  if(v==="progress") renderProgress();
+  if(v==="labs") renderLabs();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+
+function renderHud(){
+  const l = level();
+  $("hud").innerHTML =
+    '<span class="pill">LV <b>'+l+'</b></span>' +
+    '<span class="pill gold">⭐ P<b>'+S.prestige+'</b></span>' +
+    '<span class="pill">XP <b>'+S.xp.toLocaleString()+'</b></span>' +
+    '<span class="pill fire">🔥 <b>'+S.streak+'</b></span>';
+  const p = levelProgress();
+  $("lvlText").textContent = p + " / " + LEVEL_EVERY + " correct to Level " + (l+1);
+  $("lvlFill").style.width = (p / LEVEL_EVERY * 100) + "%";
+  $("rankText").textContent = rankFor(l) + (S.prestige ? " · Prestige " + S.prestige : "");
+}
+function banner(title, lines, btnText){
+  $("banner").innerHTML = '<div style="font-size:44px">🏆</div><h2>'+esc(title)+'</h2>' +
+    lines.map(x=>'<p>'+x+'</p>').join("") + '<button class="btn primary big" id="bannerBtn">'+esc(btnText||"Continue")+'</button>';
+  $("overlay").classList.add("show");
+  $("bannerBtn").onclick = ()=>$("overlay").classList.remove("show");
+}
+
+/* ===================== HOME ===================== */
+function renderHome(){
+  $("hello").textContent = "Welcome, Commander " + S.name;
+  $("topicGrid").innerHTML = TOPIC_KEYS.map(k=>{
+    const t = TOPICS[k], st = S.topics[k], ml = masteryLevel(k);
+    const acc = st.answered ? Math.round(st.correct/st.answered*100) : 0;
+    const into = st.correct % 6;
+    return '<button class="topic" data-topic="'+k+'"><div class="glow" style="background:'+t.color+'"></div>' +
+      '<div class="ico">'+t.icon+'</div><h3>'+t.name+'</h3><div class="small muted">'+t.desc+'</div>' +
+      '<div class="small" style="margin-top:8px">Mastery <b>Lv '+ml+'</b> · '+st.correct+' correct · '+acc+'% accuracy</div>' +
+      '<div class="mbar"><i style="width:'+(into/6*100)+'%"></i></div>' +
+      '<div class="note">'+BANK[k].length+' questions in bank</div></button>';
+  }).join("");
+  document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>startQuiz(b.dataset.topic));
+  $("rankList").innerHTML = RANKS.map(([lv,n])=>"Lv "+lv+": <b>"+n+"</b>").join(" · ");
+  const l = level();
+  if(l >= PRESTIGE_LEVEL){
+    $("prestigeBox").innerHTML = '<p>You reached Level '+l+'! Prestige resets your level to 1 and your current XP to 0, and gives you a <b>Prestige star</b> plus a permanent <b>+25% XP boost</b>.</p>' +
+      '<p class="muted">Current boost: ×'+prestigeMult().toFixed(2)+' → after prestige: ×'+(1+0.25*(S.prestige+1)).toFixed(2)+'</p>' +
+      '<button class="btn gold" id="btnPrestige">⭐ PRESTIGE NOW</button>';
+    $("btnPrestige").onclick = doPrestige;
+  } else {
+    $("prestigeBox").innerHTML = '<p>Reach <b>Level '+PRESTIGE_LEVEL+'</b> to unlock Prestige. You are Level '+l+' — '+(LEVEL_EVERY* (PRESTIGE_LEVEL-1) - S.levelCorrect)+' more correct answers to go.</p>' +
+      '<p class="muted">Prestige stars: '+S.prestige+' · XP boost: ×'+prestigeMult().toFixed(2)+'</p>';
+  }
+  renderHud();
+}
+function doPrestige(){
+  if(level() < PRESTIGE_LEVEL) return;
+  if(!confirm("Prestige now? Your level goes back to 1 and current XP resets to 0. You keep a Prestige star and gain +25% XP.")) return;
+  S.prestige++; S.levelCorrect = 0; S.xp = 0; S.streak = 0;
+  S.recent.push({k:"prestige",ok:true,xp:0,at:Date.now(),note:"Prestige "+S.prestige});
+  save(); renderHome();
+  banner("PRESTIGE "+S.prestige+"!", ["You earned a Prestige star.","XP boost is now ×"+prestigeMult().toFixed(2)+".","Back to Level 1 — go earn it again!"], "Let's go");
+}
+$("btnMixed").onclick = ()=>startQuiz("mixed");
+
+/* ===================== QUIZ ===================== */
+let Q = null; // {topic, queue, current, answeredCount, order}
+const recentIds = {};
+function tierWeights(){
+  const l = level() + S.prestige * 2;
+  if(l <= 2) return [0.75,0.25,0.0];
+  if(l <= 4) return [0.45,0.45,0.10];
+  if(l <= 6) return [0.25,0.45,0.30];
+  return [0.15,0.40,0.45];
+}
+function pickTier(){ const w = tierWeights(); const r = Math.random(); if(r < w[0]) return 1; if(r < w[0]+w[1]) return 2; return 3; }
+function pickQuestion(topic){
+  const k = topic === "mixed" ? TOPIC_KEYS[Math.floor(Math.random()*4)] : topic;
+  const bank = BANK[k];
+  const tier = pickTier();
+  recentIds[k] = recentIds[k] || [];
+  let pool = bank.map((q,i)=>i).filter(i=>bank[i].t===tier && !recentIds[k].includes(i));
+  if(!pool.length) pool = bank.map((q,i)=>i).filter(i=>!recentIds[k].includes(i));
+  if(!pool.length){ recentIds[k] = []; pool = bank.map((q,i)=>i); }
+  const idx = pool[Math.floor(Math.random()*pool.length)];
+  recentIds[k].push(idx); if(recentIds[k].length > Math.min(15, bank.length-1)) recentIds[k].shift();
+  return {k, idx, q: bank[idx]};
+}
+function startQuiz(topic){
+  Q = {topic, n:0};
+  showView("quiz");
+  nextQuestion();
+}
+$("btnQuit").onclick = ()=>showView("home");
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function nextQuestion(){
+  const pick = pickQuestion(Q.topic);
+  Q.cur = pick; Q.done = false; Q.n++;
+  const q = pick.q, t = TOPICS[pick.k];
+  $("quizTopic").textContent = t.icon + " " + t.name + (Q.topic==="mixed" ? " (Mixed)" : "");
+  $("quizTier").textContent = ["","Tier 1 · Core","Tier 2 · Skilled","Tier 3 · Elite"][q.t];
+  $("quizTier").className = "tag t"+q.t;
+  $("quizType").textContent = {mc:"Multiple choice",num:"Type the answer",order:"Put in order"}[q.type];
+  $("quizCount").textContent = "Q" + Q.n;
+  $("qPrompt").textContent = q.q;
+  $("qCode").classList.toggle("hidden", !q.code);
+  $("qCode").textContent = q.code || "";
+  $("feedback").className = "feedback";
+  $("btnNext").classList.add("hidden");
+  const area = $("qArea");
+  if(q.type === "mc"){
+    const order = shuffle(q.c.map((c,i)=>i));
+    Q.choiceOrder = order;
+    area.innerHTML = '<div class="choices'+(q.c.length===4?' two':'')+'">' + order.map((ci,pos)=>
+      '<button class="choice" data-ci="'+ci+'"><span class="k">'+"ABCD"[pos]+'</span><span>'+esc(q.c[ci])+'</span></button>').join("") + '</div>';
+    area.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answerMC(Number(b.dataset.ci)));
+  } else if(q.type === "num"){
+    area.innerHTML = '<div class="row"><input class="num" id="numAns" inputmode="decimal" placeholder="Type your answer" autocomplete="off" style="max-width:280px"><button class="btn primary" id="numSubmit">Submit</button></div>';
+    const inp = $("numAns");
+    $("numSubmit").onclick = ()=>answerNum();
+    inp.onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); if(!Q.done) answerNum(); else nextQuestion(); } };
+    setTimeout(()=>inp.focus(),50);
+  } else if(q.type === "order"){
+    let sh = shuffle(q.items.map((_,i)=>i));
+    if(sh.every((v,i)=>v===i) && sh.length>1) sh = sh.reverse();
+    Q.order = sh;
+    renderOrder();
+  }
+  renderHud();
+}
+function renderOrder(locked){
+  const q = Q.cur.q;
+  $("qArea").innerHTML = '<div class="orderlist">' + Q.order.map((it,pos)=>
+    '<div class="oitem" data-pos="'+pos+'"><span class="n">'+(pos+1)+'</span><code>'+esc(q.items[it])+'</code>' +
+    (locked ? "" : '<button data-mv="-1" aria-label="Move up" '+(pos===0?'disabled':'')+'>▲</button><button data-mv="1" aria-label="Move down" '+(pos===Q.order.length-1?'disabled':'')+'>▼</button>') +
+    '</div>').join("") + '</div>' + (locked ? "" : '<button class="btn primary" id="orderSubmit">Check order</button>');
+  if(locked) return;
+  $("qArea").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{
+    const pos = Number(b.parentElement.dataset.pos), mv = Number(b.dataset.mv), np = pos+mv;
+    if(np<0 || np>=Q.order.length) return;
+    [Q.order[pos],Q.order[np]] = [Q.order[np],Q.order[pos]];
+    renderOrder();
+  });
+  $("orderSubmit").onclick = ()=>{
+    const ok = Q.order.every((v,i)=>v===i);
+    renderOrder(true);
+    document.querySelectorAll(".oitem").forEach((el,i)=>el.classList.add(Q.order[i]===i ? "right":"wrong"));
+    finish(ok, "Correct order:\n" + q.items.map((x,i)=>(i+1)+". "+x).join("\n"));
+  };
+}
+function answerMC(ci){
+  if(Q.done) return;
+  const q = Q.cur.q, ok = ci === q.a;
+  document.querySelectorAll(".choice").forEach(b=>{
+    b.disabled = true;
+    const c = Number(b.dataset.ci);
+    if(c === q.a) b.classList.add("right");
+    else if(c === ci) b.classList.add("wrong");
+  });
+  finish(ok, "Answer: " + q.c[q.a]);
+}
+function answerNum(){
+  if(Q.done) return;
+  const q = Q.cur.q;
+  const raw = $("numAns").value.trim().replace(/,/g,"");
+  if(raw === "" || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(raw)){ toast("Type a number first"); return; }
+  const val = Number(raw);
+  const ok = Math.abs(val - q.a) < 0.011;
+  $("numAns").disabled = true; $("numSubmit").disabled = true;
+  finish(ok, "Answer: " + q.a);
+}
+function xpForCorrect(tier){
+  const l = level();
+  const base = [0,10,16,24][tier];
+  const levelScale = 1 + 0.12 * (l - 1);
+  const streakBonus = 1 + Math.min(S.streak, 10) * 0.05; // streak before this answer
+  return Math.max(1, Math.round(base * levelScale * streakBonus * prestigeMult()));
+}
+function finish(ok, answerLine){
+  Q.done = true;
+  const q = Q.cur.q, k = Q.cur.k;
+  const before = level();
+  let delta = 0;
+  S.totalAnswered++; S.topics[k].answered++; S.session.answered++;
+  if(ok){
+    delta = xpForCorrect(q.t);
+    S.xp += delta; S.totalXpEarned += delta;
+    S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak);
+    S.levelCorrect++; S.totalCorrect++; S.topics[k].correct++; S.session.correct++;
+  } else {
+    delta = -Math.round(S.xp * WRONG_LOSS);
+    S.xp = Math.max(0, S.xp + delta);
+    S.streak = 0;
+  }
+  S.recent.push({k, ok, xp:delta, at:Date.now(), tier:q.t});
+  if(S.recent.length > 20) S.recent.shift();
+  save();
+  const fb = $("feedback");
+  fb.className = "feedback show " + (ok ? "ok" : "bad");
+  fb.innerHTML = '<b class="t">'+(ok ? "✅ Correct! +"+delta+" XP"+(S.streak>=3?" · 🔥 streak "+S.streak:"") : "❌ Not quite. −"+Math.abs(delta)+" XP (7%)")+'</b>' +
+    (ok ? "" : '<div><b>'+esc(answerLine).replace(/\n/g,"<br>")+'</b></div>') +
+    '<div class="muted">'+esc(q.e)+'</div>';
+  $("btnNext").classList.remove("hidden");
+  renderHud();
+  const after = level();
+  if(ok && after > before){
+    const lines = ["You are now <b>Level "+after+"</b> · "+esc(rankFor(after))];
+    if(after === PRESTIGE_LEVEL && S.prestige === 0 || after >= PRESTIGE_LEVEL) lines.push("⭐ Prestige is available on the Command Deck!");
+    setTimeout(()=>banner("LEVEL UP!", lines, "Keep going"), 350);
+  }
+}
+$("btnNext").onclick = ()=>nextQuestion();
+document.addEventListener("keydown", e=>{
+  if($("view-quiz").classList.contains("hidden")) return;
+  if(Q && Q.done && e.key === "Enter" && document.activeElement.tagName !== "BUTTON"){ nextQuestion(); return; }
+  if(Q && !Q.done && Q.cur.q.type === "mc" && /^[1-4a-dA-D]$/.test(e.key)){
+    const map = {a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+    const pos = map[e.key.toLowerCase()];
+    const btns = document.querySelectorAll(".choice");
+    if(btns[pos]) btns[pos].click();
+  }
+});
+
+/* ===================== MINI-LABS ===================== */
+const LABS = {
+  circuit:{icon:"🔌",name:"Circuit Builder",desc:"Build series/parallel circuits and use Ohm's law V = I × R."},
+  robot:{icon:"🛰️",name:"Robot Path Grid",desc:"Program a rover with F, L, R commands to reach the goal."},
+  logic:{icon:"🔘",name:"Binary & Logic Gates",desc:"Toggle bits and predict AND, OR, NOT, XOR, NAND outputs."},
+  pattern:{icon:"📈",name:"Pattern & Data Tool",desc:"Explore sequences and compute mean, median, mode, and range."}
+};
+let labChallengesSolved = 0;
+function labAward(lab, base){
+  const gain = Math.max(1, Math.round(base * (1 + 0.1*(level()-1)) * prestigeMult()));
+  S.xp += gain; S.totalXpEarned += gain; S.labXp += gain; S.labs[lab]++;
+  S.recent.push({k:"lab:"+lab, ok:true, xp:gain, at:Date.now()});
+  if(S.recent.length > 20) S.recent.shift();
+  save(); renderHud();
+  return gain;
+}
+function renderLabs(){
+  $("labGrid").innerHTML = Object.keys(LABS).map(k=>{
+    const L = LABS[k];
+    return '<button class="topic" data-lab="'+k+'"><div class="ico">'+L.icon+'</div><h3>'+L.name+'</h3><div class="small muted">'+L.desc+'</div><div class="note">Solved: '+S.labs[k]+'</div></button>';
+  }).join("");
+  document.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>openLab(b.dataset.lab));
+  renderHud();
+}
+function openLab(k){
+  const stage = $("labStage");
+  stage.innerHTML = '<div class="lab"><div class="row" style="justify-content:space-between"><h2>'+LABS[k].icon+' '+LABS[k].name+'</h2><button class="btn" id="labBack">← All labs</button></div><div id="labBody"></div></div>';
+  $("labBack").onclick = ()=>{ stage.innerHTML=""; renderLabs(); };
+  ({circuit:labCircuit, robot:labRobot, logic:labLogic, pattern:labPattern})[k]();
+  stage.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* --- Circuit lab --- */
+function labCircuit(){
+  const st = {V:9, mode:"series", r:[100,220], chal:null};
+  const Rvals = [47,100,150,220,330,470,680,1000];
+  function totalR(){
+    if(st.mode === "single") return st.r[0];
+    if(st.mode === "series") return st.r[0] + st.r[1];
+    return 1 / (1/st.r[0] + 1/st.r[1]);
+  }
+  function draw(){
+    const Rt = totalR(), I = st.V / Rt;
+    const c = $("circCanvas"), ctx = c.getContext("2d");
+    const W = c.width, H = c.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle = "#38d6ff"; ctx.lineWidth = 3;
+    const L=60, R=W-60, T=50, B=H-50;
+    const wire=(x1,y1,x2,y2)=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();};
+    // battery on left
+    wire(L,T,R,T); wire(L,B,R,B); wire(L,T,L,H/2-14); wire(L,H/2+14,L,B);
+    ctx.strokeStyle="#ffc857";
+    wire(L-18,H/2-14,L+18,H/2-14); ctx.lineWidth=6; wire(L-9,H/2+2,L+9,H/2+2); ctx.lineWidth=3;
+    wire(L-18,H/2+14,L+18,H/2+14);
+    ctx.fillStyle="#ffc857"; ctx.font="bold 16px system-ui"; ctx.fillText(st.V+" V", L-50, H/2+50);
+    ctx.strokeStyle="#38d6ff";
+    const zig=(x,y,horiz)=>{ // resistor symbol centered
+      ctx.strokeStyle="#ff9f43"; ctx.beginPath();
+      const pts=[-30,-22,-14,-6,2,10,18,26,30];
+      pts.forEach((p,i)=>{ const off = (i===0||i===pts.length-1)?0:(i%2? -10:10); const px = horiz? x+p : x+off; const py = horiz? y+off : y+p; i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
+      ctx.stroke(); ctx.strokeStyle="#38d6ff";
+    };
+    ctx.fillStyle="#e6edf8"; ctx.font="14px system-ui";
+    if(st.mode==="single"){
+      wire(R,T,R,B); zig(R,(T+B)/2,false); ctx.fillText("R1 "+st.r[0]+"Ω", R-110, (T+B)/2);
+    } else if(st.mode==="series"){
+      wire(R,T,R,B); zig(R,T+(B-T)*0.3,false); zig(R,T+(B-T)*0.72,false);
+      ctx.fillText("R1 "+st.r[0]+"Ω", R-110, T+(B-T)*0.3); ctx.fillText("R2 "+st.r[1]+"Ω", R-110, T+(B-T)*0.72);
+    } else {
+      const x1=R-90, x2=R+20;
+      wire(R-90,T,R+20,T); wire(R-90,B,R+20,B);
+      wire(x1,T,x1,B); wire(x2,T,x2,B);
+      zig(x1,(T+B)/2,false); zig(x2,(T+B)/2,false);
+      ctx.fillText("R1 "+st.r[0]+"Ω", x1-95, (T+B)/2-14); ctx.fillText("R2 "+st.r[1]+"Ω", x2+18, (T+B)/2-14);
+    }
+    // LED indicator on bottom wire
+    ctx.fillStyle = "#3ee08f"; ctx.beginPath(); ctx.arc((L+R)/2 - 60, B, 9+Math.min(10, I*40), 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle="#93a3bf"; ctx.fillText("LED glow ∝ current", (L+R)/2 - 40, B+5 > H-5 ? H-8 : B+24);
+    $("circReadout").innerHTML =
+      '<div class="kv"><div><small>Total resistance</small><b>'+(Math.round(Rt*100)/100)+' Ω</b></div>' +
+      '<div><small>Current I = V ÷ R</small><b>'+(Math.round(I*1000))+' mA</b></div>' +
+      '<div><small>Voltage</small><b>'+st.V+' V</b></div></div>';
+  }
+  $("labBody").innerHTML =
+    '<p class="muted small">Change the battery voltage, pick resistors, and switch between single, series, and parallel. Watch total resistance and current update live.</p>' +
+    '<canvas id="circCanvas" width="640" height="300"></canvas>' +
+    '<div class="row" style="margin-top:12px"><label class="f" for="voltR" style="margin:0">Voltage: <b id="voltV">9</b> V</label><input type="range" id="voltR" min="1" max="12" value="9" style="flex:1;min-width:160px"></div>' +
+    '<div class="row" style="margin-top:10px"><div class="seg" id="modeSeg"><button data-m="single">Single</button><button data-m="series" class="on">Series</button><button data-m="parallel">Parallel</button></div>' +
+    '<label class="small">R1 <select id="r1" class="btn"></select></label><label class="small" id="r2wrap">R2 <select id="r2" class="btn"></select></label></div>' +
+    '<div id="circReadout" style="margin-top:12px"></div>' +
+    '<hr><h3>🎯 Challenge</h3><div id="circChal"></div>';
+  $("r1").innerHTML = Rvals.map(v=>'<option value="'+v+'"'+(v===100?' selected':'')+'>'+v+' Ω</option>').join("");
+  $("r2").innerHTML = Rvals.map(v=>'<option value="'+v+'"'+(v===220?' selected':'')+'>'+v+' Ω</option>').join("");
+  $("voltR").oninput = e=>{ st.V = Number(e.target.value); $("voltV").textContent = st.V; draw(); };
+  $("r1").onchange = e=>{ st.r[0] = Number(e.target.value); draw(); };
+  $("r2").onchange = e=>{ st.r[1] = Number(e.target.value); draw(); };
+  document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
+    st.mode = b.dataset.m; document.querySelectorAll("#modeSeg button").forEach(x=>x.classList.toggle("on",x===b));
+    $("r2wrap").style.visibility = st.mode==="single" ? "hidden" : "visible"; draw();
+  });
+  function newChal(){
+    const kind = Math.floor(Math.random()*3);
+    const V = 3 + Math.floor(Math.random()*10);
+    const r1 = Rvals[Math.floor(Math.random()*Rvals.length)];
+    if(kind===0) st.chal = {text:"Set the voltage to "+V+" V and use a SINGLE resistor so the current is "+(Math.round(V/r1*1000))+" mA.", check:()=> st.mode==="single" && st.V===V && Math.abs(st.V/totalR() - V/r1) < 0.0005, hint:"I = V ÷ R. Which resistor gives "+V+" V ÷ R = "+(Math.round(V/r1*1000))+" mA?"};
+    else if(kind===1){ const Rt = r1 + 220; st.chal = {text:"Using SERIES resistors with "+V+" V, make the total resistance exactly "+Rt+" Ω.", check:()=> st.mode==="series" && Math.abs(totalR()-Rt)<0.01, hint:"In series, total R = R1 + R2."}; }
+    else { st.chal = {text:"Using two PARALLEL "+r1+" Ω resistors, make the total resistance "+(r1/2)+" Ω. (Voltage can be anything.)", check:()=> st.mode==="parallel" && st.r[0]===r1 && st.r[1]===r1, hint:"Two equal resistors in parallel give half the resistance."}; }
+    $("circChal").innerHTML = '<p>'+esc(st.chal.text)+'</p><div class="row"><button class="btn primary" id="circCheck">Check my circuit</button><button class="btn" id="circHint">💡 Hint</button><button class="btn" id="circNew">New challenge</button></div><div class="feedback" id="circFb"></div>';
+    $("circCheck").onclick = ()=>{
+      const fb = $("circFb");
+      if(st.chal.check()){ const g = labAward("circuit", 18); fb.className="feedback show ok"; fb.innerHTML='<b class="t">✅ Circuit checks out! +'+g+' XP</b><div class="muted">Total R = '+(Math.round(totalR()*100)/100)+' Ω, I = '+Math.round(st.V/totalR()*1000)+' mA.</div>'; renderLabsKeep(); }
+      else { fb.className="feedback show bad"; fb.innerHTML='<b class="t">Not yet</b><div class="muted">Current setup: '+st.mode+', '+st.V+' V, total R '+(Math.round(totalR()*100)/100)+' Ω. Adjust and try again.</div>'; }
+    };
+    $("circHint").onclick = ()=>{ const fb=$("circFb"); fb.className="feedback show"; fb.innerHTML=esc(st.chal.hint); };
+    $("circNew").onclick = newChal;
+  }
+  function renderLabsKeep(){ /* keep stage; update nothing else */ }
+  draw(); newChal();
+}
+
+/* --- Robot path lab --- */
+function labRobot(){
+  const N = 6;
+  let grid, start, goal, walls, prog, running;
+  function gen(){
+    walls = new Set();
+    start = {x:0, y:N-1, d:0}; // d: 0 N, 1 E, 2 S, 3 W
+    goal = {x: N-1 - Math.floor(Math.random()*2), y: Math.floor(Math.random()*2)};
+    const count = 4 + Math.floor(Math.random()*3);
+    while(walls.size < count){
+      const x = Math.floor(Math.random()*N), y = Math.floor(Math.random()*N);
+      if((x===start.x&&y===start.y)||(x===goal.x&&y===goal.y)) continue;
+      walls.add(x+","+y);
+    }
+    prog = []; running = false;
+  }
+  const DIRS = [[0,-1],[1,0],[0,1],[-1,0]];
+  function draw(rb, trail){
+    const c = $("robCanvas"), ctx = c.getContext("2d"), cell = c.width / N;
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+      ctx.fillStyle = (x+y)%2 ? "#0a1222" : "#0c1526"; ctx.fillRect(x*cell,y*cell,cell,cell);
+      ctx.strokeStyle = "#1c2a47"; ctx.strokeRect(x*cell,y*cell,cell,cell);
+      ctx.fillStyle="#3a4c70"; ctx.font="10px system-ui"; ctx.fillText("("+x+","+(N-1-y)+")", x*cell+4, y*cell+12);
+    }
+    walls.forEach(w=>{ const [x,y]=w.split(",").map(Number); ctx.fillStyle="#5a2433"; ctx.fillRect(x*cell+6,y*cell+6,cell-12,cell-12); ctx.fillStyle="#ff8fa0"; ctx.font="20px system-ui"; ctx.fillText("✖", x*cell+cell/2-8, y*cell+cell/2+8); });
+    (trail||[]).forEach(p=>{ ctx.fillStyle="rgba(56,214,255,.25)"; ctx.beginPath(); ctx.arc(p.x*cell+cell/2,p.y*cell+cell/2,6,0,Math.PI*2); ctx.fill(); });
+    ctx.font=(cell*0.5)+"px system-ui"; ctx.textAlign="center";
+    ctx.fillText("🏁", goal.x*cell+cell/2, goal.y*cell+cell/2+cell*0.18);
+    // robot triangle
+    const cx = rb.x*cell+cell/2, cy = rb.y*cell+cell/2, s = cell*0.28;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(rb.d*Math.PI/2);
+    ctx.fillStyle="#3ee08f"; ctx.beginPath(); ctx.moveTo(0,-s); ctx.lineTo(s*0.8,s*0.7); ctx.lineTo(-s*0.8,s*0.7); ctx.closePath(); ctx.fill();
+    ctx.restore(); ctx.textAlign="start";
+  }
+  function renderProg(){ $("robProg").innerHTML = prog.length ? prog.map(p=>'<span>'+p+'</span>').join("") : '<span class="muted" style="background:none;border:none">No commands yet</span>'; }
+  $("labBody").innerHTML =
+    '<p class="muted small">The rover (green arrow) starts at (0, 0) facing up (north). Coordinates are shown as (x, y) with y increasing upward. Use <b>F</b> = forward 1, <b>L</b> = turn left 90°, <b>R</b> = turn right 90°. Reach 🏁 without hitting ✖ walls or leaving the grid. Tip: turning doesn\'t move you.</p>' +
+    '<div class="grid g2"><div><canvas id="robCanvas" width="420" height="420"></canvas></div>' +
+    '<div><div class="row"><button class="btn big" data-cmd="F">⬆ F</button><button class="btn big" data-cmd="L">↺ L</button><button class="btn big" data-cmd="R">↻ R</button></div>' +
+    '<label class="f">Program</label><div class="prog" id="robProg"></div>' +
+    '<div class="row" style="margin-top:10px"><button class="btn primary" id="robRun">▶ Run</button><button class="btn" id="robUndo">⌫ Undo</button><button class="btn" id="robClear">Clear</button><button class="btn" id="robNew">New map</button></div>' +
+    '<div class="feedback" id="robFb"></div></div></div>';
+  gen(); draw(start, []); renderProg();
+  document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{ if(running) return; if(prog.length>=30){toast("Max 30 commands");return;} prog.push(b.dataset.cmd); renderProg(); });
+  $("robUndo").onclick=()=>{ if(running) return; prog.pop(); renderProg(); };
+  $("robClear").onclick=()=>{ if(running) return; prog=[]; renderProg(); draw(start,[]); $("robFb").className="feedback"; };
+  $("robNew").onclick=()=>{ if(running) return; gen(); draw(start,[]); renderProg(); $("robFb").className="feedback"; };
+  $("robRun").onclick=()=>{
+    if(running) return;
+    if(!prog.length){ toast("Add some commands first"); return; }
+    running = true;
+    const rb = {...start}, trail = [];
+    let i = 0, crashed = "";
+    const fb = $("robFb"); fb.className="feedback";
+    const step = ()=>{
+      if(i >= prog.length){ return end(); }
+      const cmd = prog[i++];
+      if(cmd==="L") rb.d = (rb.d+3)%4;
+      else if(cmd==="R") rb.d = (rb.d+1)%4;
+      else { const nx = rb.x + DIRS[rb.d][0], ny = rb.y + DIRS[rb.d][1];
+        if(nx<0||ny<0||nx>=N||ny>=N){ crashed = "The rover drove off the grid."; return end(); }
+        if(walls.has(nx+","+ny)){ crashed = "The rover hit a wall at ("+nx+","+(N-1-ny)+")."; return end(); }
+        trail.push({x:rb.x,y:rb.y}); rb.x = nx; rb.y = ny; }
+      draw(rb, trail);
+      setTimeout(step, 380);
+    };
+    const end = ()=>{
+      running = false;
+      const won = !crashed && rb.x===goal.x && rb.y===goal.y;
+      if(won){ const g = labAward("robot", 22); fb.className="feedback show ok"; fb.innerHTML='<b class="t">🏁 Goal reached in '+prog.length+' commands! +'+g+' XP</b><div class="muted">Nice programming. Try a new map.</div>'; }
+      else { fb.className="feedback show bad"; fb.innerHTML='<b class="t">'+(crashed ? "💥 Crash!" : "Not at the goal")+'</b><div class="muted">'+(crashed || ("Rover ended at ("+rb.x+","+(N-1-rb.y)+"), goal is ("+goal.x+","+(N-1-goal.y)+")."))+' Edit the program and run again.</div>'; }
+    };
+    step();
+  };
+}
+
+/* --- Logic lab --- */
+function labLogic(){
+  let bits = [0,0,0,0,0,0,0,0];
+  let A = 0, B = 0, gate = "AND", target = null, mode = "bin";
+  const GATES = {
+    AND:(a,b)=>a&b, OR:(a,b)=>a|b, XOR:(a,b)=>a^b, NAND:(a,b)=>1-(a&b), NOR:(a,b)=>1-(a|b), NOT:(a)=>1-a
+  };
+  function dec(){ return bits.reduce((s,b,i)=>s + b*Math.pow(2,7-i), 0); }
+  function renderBits(){
+    $("bitRow").innerHTML = bits.map((b,i)=>'<button class="bit'+(b?' on':'')+'" data-bit="'+i+'">'+b+'<small>'+Math.pow(2,7-i)+'</small></button>').join("");
+    document.querySelectorAll("[data-bit]").forEach(x=>x.onclick=()=>{ const i=Number(x.dataset.bit); bits[i]=1-bits[i]; renderBits(); });
+    const d = dec();
+    $("bitOut").innerHTML = '<div class="kv"><div><small>Decimal</small><b>'+d+'</b></div><div><small>Hexadecimal</small><b>0x'+d.toString(16).toUpperCase().padStart(2,"0")+'</b></div><div><small>Binary</small><b>'+bits.join("")+'</b></div></div>';
+  }
+  function renderGate(){
+    const unary = gate==="NOT";
+    const out = unary ? GATES.NOT(A) : GATES[gate](A,B);
+    $("gateBox").innerHTML = '<div class="row"><div class="seg" id="gateSeg">'+Object.keys(GATES).map(g=>'<button data-g="'+g+'" class="'+(g===gate?'on':'')+'">'+g+'</button>').join("")+'</div></div>' +
+      '<div class="row" style="margin-top:12px"><button class="bit'+(A?' on':'')+'" id="inA">'+A+'<small>Input A</small></button>' +
+      (unary ? '' : '<button class="bit'+(B?' on':'')+'" id="inB">'+B+'<small>Input B</small></button>') +
+      '<span style="font-size:26px">➜</span><div class="bit'+(out?' on':'')+'" style="border-style:dashed">'+out+'<small>Output</small></div></div>' +
+      '<div class="note">'+gate+' truth: ' + (unary ? 'NOT 0 = 1, NOT 1 = 0' : [[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>a+','+b+'→'+GATES[gate](a,b)).join(' · ')) + '</div>';
+    document.querySelectorAll("#gateSeg button").forEach(x=>x.onclick=()=>{ gate=x.dataset.g; renderGate(); });
+    $("inA").onclick=()=>{A=1-A; renderGate();};
+    if(!unary) $("inB").onclick=()=>{B=1-B; renderGate();};
+  }
+  function newTarget(){
+    const r = Math.random();
+    if(r < 0.5){ const n = 1 + Math.floor(Math.random()*255); target = {kind:"bin", n, text:"Make the binary display equal decimal "+n+"."}; }
+    else { const g = ["AND","OR","XOR","NAND","NOR"][Math.floor(Math.random()*5)]; const want = Math.floor(Math.random()*2);
+      target = {kind:"gate", g, want, text:"Choose the "+g+" gate and set its inputs so the output is "+want+"."}; }
+    $("logicChal").innerHTML = '<p>'+esc(target.text)+'</p><div class="row"><button class="btn primary" id="logicCheck">Check</button><button class="btn" id="logicNew">New challenge</button></div><div class="feedback" id="logicFb"></div>';
+    $("logicCheck").onclick=()=>{
+      let ok = false;
+      if(target.kind==="bin") ok = dec()===target.n;
+      else ok = gate===target.g && GATES[gate](A,B)===target.want;
+      const fb=$("logicFb");
+      if(ok){ const gg = labAward("logic", 15); fb.className="feedback show ok"; fb.innerHTML='<b class="t">✅ Correct! +'+gg+' XP</b>'; }
+      else { fb.className="feedback show bad"; fb.innerHTML='<b class="t">Not yet</b><div class="muted">'+(target.kind==="bin" ? "Currently showing "+dec()+". Add the place values (128, 64, 32, 16, 8, 4, 2, 1) that sum to "+target.n+"." : "Currently "+gate+" with output "+(gate==="NOT"?GATES.NOT(A):GATES[gate](A,B))+".")+'</div>'; }
+    };
+    $("logicNew").onclick=newTarget;
+  }
+  $("labBody").innerHTML =
+    '<h3>Binary byte</h3><p class="muted small">Tap a bit to flip it between 0 and 1. The small number is its place value.</p><div class="bits" id="bitRow"></div><div id="bitOut" style="margin-top:10px"></div>' +
+    '<hr><h3>Logic gates</h3><div id="gateBox"></div>' +
+    '<hr><h3>🎯 Challenge</h3><div id="logicChal"></div>';
+  renderBits(); renderGate(); newTarget();
+}
+
+/* --- Pattern & data lab --- */
+function labPattern(){
+  let data = [], chal = null;
+  function stats(a){
+    const s = a.slice().sort((x,y)=>x-y), n = s.length;
+    const mean = a.reduce((p,c)=>p+c,0)/n;
+    const median = n%2 ? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2;
+    const counts = {}; a.forEach(v=>counts[v]=(counts[v]||0)+1);
+    const max = Math.max(...Object.values(counts));
+    const modes = max>1 ? Object.keys(counts).filter(k=>counts[k]===max).map(Number).sort((x,y)=>x-y) : [];
+    return {mean, median, modes, range: s[n-1]-s[0], sorted:s};
+  }
+  function renderData(){
+    const st = stats(data);
+    const mx = Math.max(...data, 1);
+    $("dataChart").innerHTML = data.map((v,i)=>'<div class="c"><b>'+v+'</b><i style="height:'+(v/mx*75)+'%"></i><span>#'+(i+1)+'</span></div>').join("");
+    $("dataStats").innerHTML = '<div class="kv"><div><small>Mean</small><b>'+(Math.round(st.mean*100)/100)+'</b></div><div><small>Median</small><b>'+st.median+'</b></div>' +
+      '<div><small>Mode</small><b>'+(st.modes.length?st.modes.join(", "):"none")+'</b></div><div><small>Range</small><b>'+st.range+'</b></div><div><small>Count</small><b>'+data.length+'</b></div><div><small>Sorted</small><b style="font-size:14px">'+st.sorted.join(", ")+'</b></div></div>';
+  }
+  function randomData(){ const n = 5 + Math.floor(Math.random()*3); data = Array.from({length:n},()=>1+Math.floor(Math.random()*12)); if(Math.random()<0.6){ data[Math.floor(Math.random()*n)] = data[0]; } renderData(); }
+  function newChal(){
+    const kind = Math.floor(Math.random()*3);
+    if(kind===0){ const a = 1+Math.floor(Math.random()*9), d = 2+Math.floor(Math.random()*6); const seq=[a,a+d,a+2*d,a+3*d]; chal={ans:a+4*d, text:"What comes next? "+seq.join(", ")+", __", e:"Add "+d+" each time."}; }
+    else if(kind===1){ const a = 1+Math.floor(Math.random()*3), r = 2+Math.floor(Math.random()*2); const seq=[a,a*r,a*r*r,a*r*r*r]; chal={ans:a*Math.pow(r,4), text:"What comes next? "+seq.join(", ")+", __", e:"Multiply by "+r+" each time."}; }
+    else { const want = ["mean","median","range"][Math.floor(Math.random()*3)]; const st = stats(data); chal={ans: st[want], text:"For the data set in the chart, what is the "+want+"? (rounded to 2 decimals if needed)", e:"Sorted: "+st.sorted.join(", ")+"."}; }
+    $("patChal").innerHTML = '<p>'+esc(chal.text)+'</p><div class="row"><input class="num" id="patAns" inputmode="decimal" style="max-width:200px" placeholder="Answer"><button class="btn primary" id="patCheck">Check</button><button class="btn" id="patNew">New challenge</button></div><div class="feedback" id="patFb"></div>';
+    $("patCheck").onclick=()=>{
+      const v = Number($("patAns").value.trim()); const fb=$("patFb");
+      if($("patAns").value.trim()!=="" && Math.abs(v-chal.ans)<0.011){ const g=labAward("pattern",15); fb.className="feedback show ok"; fb.innerHTML='<b class="t">✅ Correct! +'+g+' XP</b><div class="muted">'+esc(chal.e)+'</div>'; }
+      else { fb.className="feedback show bad"; fb.innerHTML='<b class="t">Not quite</b><div class="muted">Answer: '+chal.ans+'. '+esc(chal.e)+'</div>'; }
+    };
+    $("patNew").onclick=newChal;
+    $("patAns").onkeydown=e=>{ if(e.key==="Enter") $("patCheck").click(); };
+  }
+  $("labBody").innerHTML =
+    '<p class="muted small">Edit the data set and watch the bar chart and statistics update. Then try a challenge.</p>' +
+    '<div class="row"><input class="txt" id="dataIn" style="max-width:340px" placeholder="e.g. 4, 7, 2, 7, 9"><button class="btn" id="dataSet">Update data</button><button class="btn" id="dataRand">🎲 Random data</button></div>' +
+    '<div class="chart" id="dataChart" style="margin-top:12px"></div><div id="dataStats" style="margin-top:10px"></div>' +
+    '<hr><h3>🎯 Challenge</h3><div id="patChal"></div>';
+  $("dataSet").onclick=()=>{
+    const vals = $("dataIn").value.split(/[\s,]+/).filter(x=>x!=="").map(Number);
+    if(!vals.length || vals.some(v=>!Number.isFinite(v) || v<0 || v>1000) || vals.length>12){ toast("Enter 1–12 numbers from 0 to 1000"); return; }
+    data = vals; renderData();
+  };
+  $("dataRand").onclick=randomData;
+  randomData(); newChal();
+}
+
+/* ===================== PROGRESS / SEND TO DADA ===================== */
+function fmtTime(t){ try{ return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}); }catch(e){ return ""; } }
+function topicName(k){ if(TOPICS[k]) return TOPICS[k].name; if(k && k.startsWith("lab:")) return "Lab: " + LABS[k.slice(4)].name; if(k==="prestige") return "Prestige"; return k; }
+function summary(){
+  const l = level();
+  const sess = S.session;
+  const lines = [];
+  lines.push("STEM Command progress for " + S.name);
+  lines.push("Level " + l + " (" + rankFor(l) + ") · Prestige " + S.prestige + " · XP " + S.xp);
+  lines.push("Progress to next level: " + levelProgress() + "/" + LEVEL_EVERY + " correct");
+  lines.push("Streak: " + S.streak + " (best " + S.bestStreak + ") · Total correct: " + S.totalCorrect + "/" + S.totalAnswered);
+  lines.push("This session: " + sess.correct + "/" + sess.answered + " correct");
+  TOPIC_KEYS.forEach(k=>{ const t=S.topics[k]; const acc = t.answered ? Math.round(t.correct/t.answered*100) : 0; lines.push("- " + TOPICS[k].name + ": mastery Lv " + masteryLevel(k) + ", " + t.correct + "/" + t.answered + " (" + acc + "%)"); });
+  lines.push("Mini-Labs solved: " + Object.values(S.labs).reduce((a,b)=>a+b,0) + " (XP from labs: " + S.labXp + ")");
+  const rec = S.recent.slice(-6).map(r => (r.k==="prestige" ? "Prestige" : (r.ok ? "✓" : "✗") + " " + topicName(r.k) + " " + (r.xp>=0?"+":"") + r.xp + "XP"));
+  if(rec.length) lines.push("Recent: " + rec.join("; "));
+  lines.push("Progress code: " + exportCode());
+  return lines.join("\n");
+}
+function isApple(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function smsHref(body){
+  const b = encodeURIComponent(body);
+  return isApple() ? "sms:" + DADA_PHONE + "&body=" + b : "sms:" + DADA_PHONE + "?body=" + b;
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    try{ const ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; }catch(e2){ return false; }
+  }
+}
+function renderProgress(){
+  $("nameInput").value = S.name;
+  const l = level();
+  const acc = S.totalAnswered ? Math.round(S.totalCorrect/S.totalAnswered*100) : 0;
+  $("statKv").innerHTML = [
+    ["Level", l],["Rank", rankFor(l)],["Prestige", S.prestige],["XP", S.xp.toLocaleString()],
+    ["Next level", levelProgress()+"/"+LEVEL_EVERY],["XP boost", "×"+prestigeMult().toFixed(2)],
+    ["Streak", S.streak],["Best streak", S.bestStreak],["Accuracy", acc+"%"],
+    ["Correct", S.totalCorrect],["Answered", S.totalAnswered],["Labs solved", Object.values(S.labs).reduce((a,b)=>a+b,0)]
+  ].map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join("");
+  $("topicStats").innerHTML = '<tr><th>Topic</th><th>Mastery</th><th>Correct</th><th>Answered</th><th>Accuracy</th></tr>' +
+    TOPIC_KEYS.map(k=>{ const t=S.topics[k]; return '<tr><td>'+TOPICS[k].icon+' '+TOPICS[k].name+'</td><td>Lv '+masteryLevel(k)+'</td><td>'+t.correct+'</td><td>'+t.answered+'</td><td>'+(t.answered?Math.round(t.correct/t.answered*100):0)+'%</td></tr>'; }).join("");
+  const sum = summary();
+  $("summaryText").value = sum;
+  $("codeOut").value = exportCode();
+  const href = smsHref(sum);
+  $("btnSms").onclick = ()=>{ window.location.href = href; };
+  const alt = isApple() ? "sms:" + DADA_PHONE + "?body=" + encodeURIComponent(sum) : "sms:" + DADA_PHONE + "&body=" + encodeURIComponent(sum);
+  $("smsLinks").innerHTML = 'Opens a text to Dada at (253) 883-1257. If the message body is missing, <a href="'+esc(alt)+'" style="color:var(--cyan)">try the alternate text link</a>, or copy the summary and paste it.';
+  $("recentList").innerHTML = S.recent.length ? S.recent.slice().reverse().map(r=>
+    '<div style="padding:6px 0;border-bottom:1px solid var(--line)">'+(r.k==="prestige"?"⭐ ":r.ok?"✅ ":"❌ ")+esc(r.note || topicName(r.k))+' · '+(r.xp>=0?"+":"")+r.xp+' XP · <span class="muted">'+fmtTime(r.at)+'</span></div>').join("") : '<span class="muted">No results yet. Start a mission!</span>';
+  renderHud();
+}
+$("nameInput").onchange = ()=>{ S.name = $("nameInput").value.trim().slice(0,20) || "Easton"; save(); renderProgress(); };
+$("btnShare").onclick = async ()=>{
+  const text = summary();
+  if(navigator.share){ try{ await navigator.share({title:"STEM Command progress", text}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  window.location.href = smsHref(text);
+};
+$("btnCopySummary").onclick = async ()=>{ toast(await copyText(summary()) ? "Summary copied" : "Copy failed — select the text and copy manually"); };
+$("btnCopyCode").onclick = async ()=>{ toast(await copyText(exportCode()) ? "Progress code copied" : "Copy failed — select the code and copy manually"); };
+$("btnRefreshCode").onclick = ()=>renderProgress();
+$("btnLoadCode").onclick = ()=>{
+  const msg = $("loadMsg");
+  try{
+    const ns = importCode($("codeIn").value);
+    if(!confirm("Load this progress? It replaces the progress saved on this device.")) return;
+    const sess = S.session; S = ns; S.session = sess;
+    save(); renderProgress(); msg.textContent = "✅ Progress loaded."; msg.style.color = "var(--green)";
+  }catch(e){ msg.textContent = "❌ " + e.message; msg.style.color = "var(--red)"; }
+};
+$("btnReset").onclick = ()=>{
+  if(!confirm("Reset ALL progress on this device? Copy your progress code first if you want to keep it.")) return;
+  S = freshState(); save(); renderProgress(); toast("Progress reset");
+};
+
+/* ===================== INIT ===================== */
+load();
+renderHome();
+window.STEM = { get state(){return S;}, exportCode, importCode, summary, smsHref, BANK, level };
+</script>
 </body>
 </html>
