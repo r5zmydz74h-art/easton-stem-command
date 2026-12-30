@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
-<meta name="build" content="esc-2026-12-30-v2">
+<meta name="build" content="esc-2026-12-30-v3">
 <title>Easton's STEM Command</title>
 <style>
 :root{
@@ -78,6 +78,10 @@ h2{font-size:22px}
 .tag.t2{color:var(--gold);border-color:#6a5420}
 .tag.t3{color:#ff8fa0;border-color:#6a2433}
 .prompt{font-size:19px;font-weight:650;margin:6px 0 14px;white-space:pre-wrap}
+.passage{background:#0a1220;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:16px;line-height:1.55;white-space:pre-wrap}
+.grouphead{display:flex;align-items:baseline;gap:10px;margin:18px 2px 10px}
+.grouphead h2{font-size:18px;letter-spacing:.6px;margin:0}
+.grouphead span{font-size:12px;color:var(--muted)}
 pre.code{background:#060a14;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:10px;padding:12px 14px;overflow:auto;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;margin:0 0 14px;white-space:pre}
 .choices{display:grid;gap:10px}
@@ -168,7 +172,10 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
         <button class="btn primary big" id="btnMixed">🎲 Mixed Mission</button>
       </div>
     </div>
+    <div class="grouphead"><h2>🚀 STEM Command</h2><span>Tech missions</span><button class="btn small" id="btnMixedStem" style="margin-left:auto;min-height:36px;padding:6px 12px">🎲 Mix STEM</button></div>
     <div class="grid g4" id="topicGrid"></div>
+    <div class="grouphead"><h2>📚 Core Subjects · 6th Grade Advanced</h2><span>Math, Science, Social Studies, English</span><button class="btn small" id="btnMixedCore" style="margin-left:auto;min-height:36px;padding:6px 12px">🎲 Mix Core</button></div>
+    <div class="grid g4" id="topicGridCore"></div>
     <div class="grid g2" style="margin-top:14px">
       <div class="card"><h3>🏅 Ranks</h3><div class="small muted" id="rankList"></div></div>
       <div class="card"><h3>⭐ Prestige</h3><div id="prestigeBox" class="small"></div></div>
@@ -182,6 +189,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
         <div class="row"><span class="tag" id="quizTier"></span><span class="tag" id="quizType"></span><span class="tag" id="quizCount"></span></div>
       </div>
       <div class="prompt" id="qPrompt"></div>
+      <div class="passage hidden" id="qPassage"></div>
       <pre class="code hidden" id="qCode"></pre>
       <div id="qArea"></div>
       <div class="feedback" id="feedback"></div>
@@ -427,15 +435,199 @@ data: [
  {t:3,type:"mc",q:"In a class, the probability of picking a student who plays chess is 0.3. Out of 50 students, about how many play chess?",c:["15","3","30","20"],a:0,e:"0.3 × 50 = 15."},
  {t:3,type:"num",q:"What comes next? 1, 3, 7, 15, 31, __",a:63,e:"Each term is ×2 + 1: 31 × 2 + 1 = 63."},
  {t:2,type:"mc",q:"Which graph is best for showing how temperature changes over a day?",c:["Line graph","Pie chart","Pictograph of categories","Venn diagram"],a:0,e:"Line graphs show change over time."}
+],
+  math: [
+ {t:1,type:"num",q:"A car travels 150 miles in 3 hours at a steady speed. What is its unit rate in miles per hour?",a:50,e:"Unit rate = 150 ÷ 3 = 50 miles per hour."},
+ {t:1,type:"mc",q:"Which ratio is equivalent to 2:3?",c:["8:12","4:9","6:8","3:2"],a:0,e:"Multiply both parts of 2:3 by 4 to get 8:12."},
+ {t:1,type:"num",q:"What is 25% of 80?",a:20,e:"25% = 1/4, and 80 ÷ 4 = 20."},
+ {t:1,type:"num",q:"Compute: 3/4 ÷ 1/2",a:1.5,e:"Dividing by 1/2 is the same as multiplying by 2: 3/4 × 2 = 6/4 = 1.5."},
+ {t:1,type:"num",q:"Compute: −7 + 3",a:-4,e:"Start at −7 on the number line and move 3 to the right: −4."},
+ {t:1,type:"num",q:"Solve for x:  x + 9 = 15",a:6,e:"Subtract 9 from both sides: x = 6."},
+ {t:1,type:"num",q:"Evaluate 3x + 2 when x = 4.",a:14,e:"3(4) + 2 = 12 + 2 = 14."},
+ {t:1,type:"num",q:"A rectangle is 8 cm long and 5 cm wide. What is its area in square centimeters?",a:40,e:"Area = length × width = 8 × 5 = 40 cm²."},
+ {t:1,type:"mc",q:"In which quadrant is the point (−3, 5)?",c:["Quadrant II","Quadrant I","Quadrant III","Quadrant IV"],a:0,e:"Negative x and positive y places a point in Quadrant II (upper left)."},
+ {t:1,type:"num",q:"Find the mean of 6, 8, 10, 12.",a:9,e:"Sum = 36; 36 ÷ 4 = 9."},
+ {t:1,type:"mc",q:"Which number is farthest to the LEFT on the number line?",c:["−9","−2","0","4"],a:0,e:"Smaller numbers are farther left; −9 is the smallest."},
+ {t:1,type:"num",q:"Compute: −5 × (−4)",a:20,e:"A negative times a negative is positive: 20."},
+ {t:1,type:"num",q:"Write 3/5 as a percent.",a:60,e:"3/5 = 0.6 = 60%."},
+ {t:1,type:"num",q:"A recipe needs 2 cups of flour for every 3 cups of sugar. How many cups of flour are needed for 9 cups of sugar?",a:6,e:"9 is 3 × 3, so flour is 2 × 3 = 6 cups."},
+ {t:2,type:"num",q:"Compute: 2/3 ÷ 4/9",a:1.5,e:"Multiply by the reciprocal: 2/3 × 9/4 = 18/12 = 3/2 = 1.5."},
+ {t:2,type:"num",q:"Compute: −12 ÷ 3 + 7",a:3,e:"−12 ÷ 3 = −4; −4 + 7 = 3."},
+ {t:2,type:"num",q:"Solve for x:  3x − 5 = 16",a:7,e:"Add 5: 3x = 21. Divide by 3: x = 7."},
+ {t:2,type:"num",q:"A shirt costs $40 and is 15% off. What is the sale price in dollars?",a:34,e:"15% of 40 = 6. 40 − 6 = $34."},
+ {t:2,type:"num",q:"Store A sells 6 pens for $9. Store B sells 8 pens for $10. What is the lower unit price, in dollars per pen? (Use decimals.)",a:1.25,e:"A: 9 ÷ 6 = $1.50 per pen. B: 10 ÷ 8 = $1.25 per pen. The lower is $1.25."},
+ {t:2,type:"num",q:"A triangle has a base of 10 m and a height of 6 m. What is its area in square meters?",a:30,e:"Area = 1/2 × base × height = 1/2 × 10 × 6 = 30 m²."},
+ {t:2,type:"num",q:"A rectangular box is 4 cm by 3 cm by 5 cm. What is its volume in cubic centimeters?",a:60,e:"Volume = l × w × h = 4 × 3 × 5 = 60 cm³."},
+ {t:2,type:"mc",q:"Which inequality means \"x is at least 7\"?",c:["x ≥ 7","x > 7","x ≤ 7","x < 7"],a:0,e:"\"At least\" means greater than or equal to."},
+ {t:2,type:"num",q:"What is the distance between −4 and 6 on the number line?",a:10,e:"Distance = |6 − (−4)| = 10."},
+ {t:2,type:"num",q:"Simplify: 4(2x + 3) − 5x, then evaluate the result when x = 2. (First combine like terms: 3x + 12.)",a:18,e:"4(2x + 3) − 5x = 8x + 12 − 5x = 3x + 12. At x = 2: 6 + 12 = 18."},
+ {t:2,type:"order",q:"Order the steps to solve  2x + 6 = 20.",items:["Subtract 6 from both sides: 2x = 14","Divide both sides by 2: x = 7","Check: 2(7) + 6 = 20"],e:"Undo addition/subtraction first, then multiplication/division, then check."},
+ {t:2,type:"num",q:"The ratio of blue to red marbles is 5:2. If there are 35 blue marbles, how many red marbles are there?",a:14,e:"5 parts = 35, so 1 part = 7. Red = 2 × 7 = 14."},
+ {t:2,type:"num",q:"A jacket's price increased from $50 to $60. What is the percent increase?",a:20,e:"Increase = $10. 10 ÷ 50 = 0.20 = 20%."},
+ {t:2,type:"mc",q:"Which expression is equivalent to 5(x − 2)?",c:["5x − 10","5x − 2","x − 10","5x + 10"],a:0,e:"Distribute: 5·x − 5·2 = 5x − 10."},
+ {t:3,type:"num",q:"Compute: −3/4 ÷ (−1/8)",a:6,e:"−3/4 × −8/1 = 24/4 = 6. Negative divided by negative is positive."},
+ {t:3,type:"num",q:"Solve for x:  (2/3)x = 10",a:15,e:"Multiply both sides by 3/2: x = 10 × 3/2 = 15."},
+ {t:3,type:"num",q:"A cube has edges of 3 cm. What is its surface area in square centimeters?",a:54,e:"A cube has 6 faces, each 3 × 3 = 9 cm². 6 × 9 = 54 cm²."},
+ {t:3,type:"num",q:"A rectangular prism is 5 cm long, 4 cm wide, and 2 cm tall. What is its surface area in square centimeters?",a:76,e:"SA = 2(lw + lh + wh) = 2(20 + 10 + 8) = 2 × 38 = 76 cm²."},
+ {t:3,type:"num",q:"Solve for x:  4x − 3 = 2x + 9",a:6,e:"Subtract 2x: 2x − 3 = 9. Add 3: 2x = 12. x = 6."},
+ {t:3,type:"mc",q:"Solve:  −2x < 8",c:["x > −4","x < −4","x > 4","x < 4"],a:0,e:"Dividing by −2 reverses the inequality: x > −4."},
+ {t:3,type:"num",q:"Points A(−2, 3) and B(−2, −5) are endpoints of a vertical segment. What is the length of AB?",a:8,e:"Same x-coordinate, so length = |3 − (−5)| = 8."},
+ {t:3,type:"num",q:"A circle has radius 5 cm. Using 3.14 for π, what is its area in square centimeters?",a:78.5,e:"Area = πr² = 3.14 × 25 = 78.5 cm²."},
+ {t:3,type:"num",q:"After a 20% discount, a game costs $48. What was the original price in dollars?",a:60,e:"$48 is 80% of the original. 48 ÷ 0.8 = $60."},
+ {t:3,type:"num",q:"The mean of 5 numbers is 12. Four of them are 10, 14, 9, and 15. What is the fifth number?",a:12,e:"Total = 12 × 5 = 60. 60 − (10 + 14 + 9 + 15) = 60 − 48 = 12."},
+ {t:3,type:"num",q:"A car uses 4 gallons of gas to travel 112 miles. At the same rate, how many gallons are needed for 196 miles?",a:7,e:"Unit rate: 112 ÷ 4 = 28 miles per gallon. 196 ÷ 28 = 7 gallons."},
+ {t:3,type:"order",q:"Order these numbers from LEAST to GREATEST.",items:["−3.5","−3","−1/2","0","2/3"],e:"On the number line: −3.5 < −3 < −0.5 < 0 < 0.67."},
+ {t:3,type:"num",q:"Evaluate:  −2(3 − 8) + (−5)",a:5,e:"3 − 8 = −5. −2 × −5 = 10. 10 + (−5) = 5."},
+ {t:3,type:"mc",q:"A map scale is 1 inch = 25 miles. Two cities are 3.5 inches apart on the map. How far apart are they?",c:["87.5 miles","28.5 miles","71.5 miles","8.75 miles"],a:0,e:"3.5 × 25 = 87.5 miles."},
+ {t:1,type:"mc",q:"What is the absolute value of −11?",c:["11","−11","0","1/11"],a:0,e:"Absolute value is the distance from zero, so |−11| = 11."},
+ {t:2,type:"num",q:"Compute: 5 ÷ (1/3)",a:15,e:"5 × 3/1 = 15. Dividing by a fraction smaller than 1 gives a bigger result."}
+],
+sci: [
+ {t:1,type:"mc",q:"What is the basic unit of life?",c:["Cell","Atom","Organ","Tissue"],a:0,e:"All living things are made of one or more cells."},
+ {t:1,type:"mc",q:"Which organelle controls the cell and contains DNA?",c:["Nucleus","Vacuole","Cell membrane","Ribosome"],a:0,e:"The nucleus holds the cell's DNA and directs its activities."},
+ {t:1,type:"mc",q:"Which organelle releases energy from food and is called the \"powerhouse\" of the cell?",c:["Mitochondrion","Nucleus","Cell wall","Chloroplast"],a:0,e:"Mitochondria carry out cellular respiration, releasing usable energy."},
+ {t:1,type:"mc",q:"Which structures are found in plant cells but NOT animal cells?",c:["Cell wall and chloroplasts","Nucleus and mitochondria","Cell membrane and cytoplasm","Ribosomes"],a:0,e:"Plant cells have a rigid cell wall and chloroplasts for photosynthesis; animal cells do not."},
+ {t:1,type:"mc",q:"Which body system pumps blood through the body?",c:["Circulatory system","Digestive system","Nervous system","Skeletal system"],a:0,e:"The heart, blood, and blood vessels make up the circulatory system."},
+ {t:1,type:"mc",q:"Which body system breaks down food so the body can absorb nutrients?",c:["Digestive system","Respiratory system","Muscular system","Excretory system"],a:0,e:"The digestive system breaks food into nutrients the body can use."},
+ {t:1,type:"mc",q:"What are the three common states of matter?",c:["Solid, liquid, gas","Hot, warm, cold","Atom, molecule, cell","Mass, weight, volume"],a:0,e:"Matter commonly exists as solid, liquid, or gas (plasma is a fourth state)."},
+ {t:1,type:"mc",q:"Which is a chemical change?",c:["Burning wood","Melting ice","Tearing paper","Dissolving sugar in water"],a:0,e:"Burning forms new substances (ash, gases). The others change form but not substance."},
+ {t:1,type:"mc",q:"Which particle in an atom has a negative charge?",c:["Electron","Proton","Neutron","Nucleus"],a:0,e:"Electrons are negative, protons are positive, and neutrons have no charge."},
+ {t:1,type:"mc",q:"What force pulls objects toward Earth's center?",c:["Gravity","Friction","Magnetism","Buoyancy"],a:0,e:"Gravity is the attractive force between masses."},
+ {t:1,type:"mc",q:"What is the process by which plants make food using sunlight?",c:["Photosynthesis","Respiration","Decomposition","Evaporation"],a:0,e:"Plants use light energy to turn carbon dioxide and water into glucose and oxygen."},
+ {t:1,type:"order",q:"Put the steps of the scientific method in a common order.",items:["Ask a question","Form a hypothesis","Design and run an experiment","Analyze the data","Draw a conclusion"],e:"Scientists move from question to hypothesis to testing to analysis to conclusion."},
+ {t:1,type:"mc",q:"In the water cycle, water vapor cooling into liquid droplets is called…",c:["Condensation","Evaporation","Precipitation","Runoff"],a:0,e:"Condensation is gas → liquid, forming clouds."},
+ {t:1,type:"mc",q:"Which planet is closest to the Sun?",c:["Mercury","Venus","Earth","Mars"],a:0,e:"Order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."},
+ {t:2,type:"mc",q:"What does the atomic number of an element tell you?",c:["The number of protons","The number of neutrons","The number of electrons plus neutrons","Its mass in grams"],a:0,e:"Atomic number = number of protons, which defines the element."},
+ {t:2,type:"mc",q:"Which body system includes the brain, spinal cord, and nerves?",c:["Nervous system","Endocrine system","Immune system","Circulatory system"],a:0,e:"The nervous system sends and processes signals through the body."},
+ {t:2,type:"mc",q:"In an experiment testing how fertilizer amount affects plant height, what is the independent variable?",c:["Amount of fertilizer","Plant height","Type of pot if kept the same","The conclusion"],a:0,e:"The independent variable is the one the experimenter deliberately changes."},
+ {t:2,type:"mc",q:"Which type of rock forms when magma or lava cools and hardens?",c:["Igneous","Sedimentary","Metamorphic","Fossil"],a:0,e:"Igneous rock forms from cooled molten rock."},
+ {t:2,type:"mc",q:"Which type of rock forms from layers of sediment pressed and cemented together?",c:["Sedimentary","Igneous","Metamorphic","Magma"],a:0,e:"Sedimentary rocks form from compacted sediments and often contain fossils."},
+ {t:2,type:"mc",q:"The theory that Earth's outer shell is broken into moving plates is called…",c:["Plate tectonics","Continental drift only","The rock cycle","Erosion"],a:0,e:"Plate tectonics explains earthquakes, volcanoes, and mountain building through plate motion."},
+ {t:2,type:"mc",q:"Where two plates slide past each other horizontally, the boundary is called…",c:["Transform","Divergent","Convergent","Subduction only"],a:0,e:"Transform boundaries slide past; divergent move apart; convergent move together."},
+ {t:2,type:"mc",q:"What causes the seasons on Earth?",c:["The tilt of Earth's axis as it orbits the Sun","Earth's changing distance from the Sun","The Moon blocking sunlight","Changes in the Sun's temperature"],a:0,e:"Earth's axis is tilted about 23.5°, so each hemisphere gets more direct sunlight at different times of year."},
+ {t:2,type:"mc",q:"What is the difference between weather and climate?",c:["Weather is short-term conditions; climate is the long-term average","They mean the same thing","Climate changes every hour","Weather is only about rain"],a:0,e:"Weather is day-to-day; climate describes patterns over many years (often 30+)."},
+ {t:2,type:"mc",q:"In a food chain, arrows usually point…",c:["In the direction energy flows, toward the eater","Toward the organism being eaten","Toward the Sun","Randomly"],a:0,e:"An arrow from grass → rabbit means energy flows from grass to rabbit."},
+ {t:2,type:"mc",q:"Organisms that break down dead matter and return nutrients to the soil are called…",c:["Decomposers","Producers","Herbivores","Predators"],a:0,e:"Decomposers such as fungi and bacteria recycle nutrients."},
+ {t:2,type:"mc",q:"Newton's first law says an object in motion stays in motion unless acted on by…",c:["An unbalanced force","Gravity only","Heat","Light"],a:0,e:"This is inertia: motion changes only when a net (unbalanced) force acts."},
+ {t:2,type:"num",q:"A carbon atom has 6 protons and 6 neutrons. What is its mass number (protons + neutrons)?",a:12,e:"6 + 6 = 12, so this is carbon-12."},
+ {t:2,type:"mc",q:"Which is a physical change?",c:["Melting butter","Rusting iron","Baking a cake","Burning a candle wick (combustion)"],a:0,e:"Melting changes state but butter is still butter. Rusting, baking, and burning form new substances."},
+ {t:3,type:"mc",q:"Metamorphic rock forms when existing rock is changed by…",c:["Heat and pressure","Melting and cooling only","Wind erosion only","Being dissolved in water"],a:0,e:"Heat and pressure transform rocks without fully melting them; for example, limestone can become marble."},
+ {t:3,type:"order",q:"Order the planets from CLOSEST to FARTHEST from the Sun.",items:["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"],e:"The four inner planets are rocky; the four outer planets are gas or ice giants."},
+ {t:3,type:"mc",q:"At a convergent boundary where an oceanic plate meets a continental plate, the denser oceanic plate usually…",c:["Sinks beneath the continental plate (subduction)","Slides over the continental plate","Stops moving forever","Turns into sediment immediately"],a:0,e:"Subduction zones create deep trenches and volcanic arcs, like the Cascades in the Pacific Northwest."},
+ {t:3,type:"mc",q:"Why do the Cascadia volcanoes, like Mount Rainier, exist?",c:["An oceanic plate subducts beneath North America, melting rock that rises as magma","The Pacific plate slides sideways only","Meteor impacts cracked the crust","Glaciers melted and exposed them"],a:0,e:"The Juan de Fuca plate subducts under the North American plate, feeding Cascade volcanoes."},
+ {t:3,type:"mc",q:"In a food web, if a disease kills most of the producers, what most likely happens next?",c:["Herbivores have less food and their populations may drop","Carnivores immediately increase","Decomposers disappear first","Nothing changes"],a:0,e:"Producers are the base of the web; losing them reduces energy available to consumers."},
+ {t:3,type:"mc",q:"A scientist wants a fair test. Which should be kept the same?",c:["The controlled variables","The independent variable","The dependent variable","The hypothesis"],a:0,e:"Controlled variables are held constant so only the independent variable changes."},
+ {t:3,type:"mc",q:"Which level of organization is correct from smallest to largest?",c:["Cell → tissue → organ → organ system","Organ → cell → tissue → organ system","Tissue → cell → organ system → organ","Organ system → organ → cell → tissue"],a:0,e:"Cells form tissues, tissues form organs, and organs work together in organ systems."},
+ {t:3,type:"num",q:"An oxygen atom has atomic number 8. How many electrons does a neutral oxygen atom have?",a:8,e:"A neutral atom has equal protons and electrons, so 8 electrons."},
+ {t:3,type:"mc",q:"Which statement about the Moon's phases is correct?",c:["They are caused by how much of the Moon's sunlit half we see as it orbits Earth","Earth's shadow causes every phase except full moon","The Moon produces its own light","Clouds change the Moon's shape"],a:0,e:"Phases depend on the relative positions of Sun, Earth, and Moon. Earth's shadow causes lunar eclipses, not regular phases."},
+ {t:3,type:"mc",q:"Energy from the Sun reaches Earth mainly by…",c:["Radiation","Conduction","Convection through empty space","Sound waves"],a:0,e:"Radiation can travel through the vacuum of space; conduction and convection need matter."},
+ {t:3,type:"order",q:"Order these parts of the water cycle starting with the Sun heating a lake.",items:["The Sun heats the lake and water evaporates","Water vapor rises and cools","Water vapor condenses into cloud droplets","Precipitation falls as rain or snow","Water collects in lakes, rivers, and oceans"],e:"Evaporation → condensation → precipitation → collection."},
+ {t:1,type:"mc",q:"Which gas do plants take in from the air for photosynthesis?",c:["Carbon dioxide","Oxygen","Nitrogen","Helium"],a:0,e:"Plants take in carbon dioxide and release oxygen during photosynthesis."},
+ {t:2,type:"mc",q:"Friction is a force that…",c:["Opposes motion between surfaces in contact","Speeds objects up","Only acts in space","Pulls objects toward Earth"],a:0,e:"Friction acts opposite to the direction of motion or attempted motion."},
+ {t:2,type:"mc",q:"Which organelle controls what enters and leaves the cell?",c:["Cell membrane","Nucleus","Mitochondrion","Cell wall"],a:0,e:"The cell membrane is selectively permeable, regulating what passes in and out."}
+],
+soc: [
+ {t:1,type:"mc",q:"Mesopotamia developed between which two rivers?",c:["Tigris and Euphrates","Nile and Amazon","Indus and Ganges","Yellow and Yangtze"],a:0,e:"Mesopotamia means \"land between the rivers\" — the Tigris and Euphrates."},
+ {t:1,type:"mc",q:"Which writing system did the Sumerians of Mesopotamia develop?",c:["Cuneiform","Hieroglyphics","Alphabet of Latin","Braille"],a:0,e:"Sumerians pressed wedge-shaped marks into clay tablets, called cuneiform."},
+ {t:1,type:"mc",q:"Ancient Egyptian civilization grew along which river?",c:["Nile","Tigris","Indus","Danube"],a:0,e:"The Nile's yearly floods deposited fertile soil for farming."},
+ {t:1,type:"mc",q:"What were the Egyptian pyramids mainly built as?",c:["Tombs for pharaohs","Marketplaces","Schools","Fortresses"],a:0,e:"Pyramids such as the Great Pyramid at Giza were tombs for pharaohs."},
+ {t:1,type:"mc",q:"Which two cities are famous planned cities of the ancient Indus civilization?",c:["Harappa and Mohenjo-daro","Athens and Sparta","Rome and Carthage","Babylon and Ur"],a:0,e:"Harappa and Mohenjo-daro had grid streets and drainage systems."},
+ {t:1,type:"mc",q:"Which river is called the \"cradle\" of early Chinese civilization, also known as the Yellow River?",c:["Huang He","Nile","Tiber","Mississippi"],a:0,e:"The Huang He (Yellow River) valley was a center of early Chinese civilization."},
+ {t:1,type:"mc",q:"Which Greek city-state is known as the birthplace of democracy?",c:["Athens","Sparta","Troy","Thebes"],a:0,e:"Athens developed a direct democracy in which citizens voted on laws."},
+ {t:1,type:"mc",q:"What is the capital of Washington State?",c:["Olympia","Seattle","Tacoma","Spokane"],a:0,e:"Olympia, at the southern end of Puget Sound, is Washington's capital."},
+ {t:1,type:"mc",q:"Gig Harbor, Washington, is located on which body of water?",c:["Puget Sound","Atlantic Ocean","Great Salt Lake","Gulf of Mexico"],a:0,e:"Gig Harbor sits on the Kitsap Peninsula along Puget Sound, across the Tacoma Narrows from Tacoma."},
+ {t:1,type:"mc",q:"Lines of latitude measure distance…",c:["North or south of the equator","East or west of the prime meridian","Above sea level","From the nearest city"],a:0,e:"Latitude lines run east–west and measure north–south position. The equator is 0° latitude."},
+ {t:1,type:"mc",q:"Which branch of the U.S. government makes laws?",c:["Legislative (Congress)","Executive (President)","Judicial (courts)","The military"],a:0,e:"Congress, made of the Senate and House of Representatives, makes federal laws."},
+ {t:1,type:"mc",q:"The first ten amendments to the U.S. Constitution are called the…",c:["Bill of Rights","Articles of Confederation","Declaration of Independence","Federalist Papers"],a:0,e:"The Bill of Rights (1791) protects freedoms such as speech, religion, and the press."},
+ {t:1,type:"mc",q:"In economics, scarcity means…",c:["Resources are limited compared to people's wants","Everything is free","There is too much of everything","Money has no value"],a:0,e:"Scarcity is the basic economic problem: unlimited wants, limited resources."},
+ {t:2,type:"mc",q:"Which code of laws from Babylon is famous for \"an eye for an eye\"?",c:["Hammurabi's Code","The Twelve Tables","The Magna Carta","Justinian's Code"],a:0,e:"Hammurabi's Code (about 1750 BCE) is one of the oldest known written law codes."},
+ {t:2,type:"mc",q:"Which Chinese dynasty first unified China and began connecting walls that later became the Great Wall?",c:["Qin","Han","Tang","Ming"],a:0,e:"Qin Shi Huang unified China in 221 BCE; later dynasties, especially the Ming, built much of the wall we see today."},
+ {t:2,type:"mc",q:"The ancient Olympic Games were held in honor of…",c:["Zeus","Ra","Jupiter only","Poseidon only"],a:0,e:"The Olympics began in 776 BCE at Olympia in honor of Zeus."},
+ {t:2,type:"mc",q:"Rome was first ruled by kings, then became a republic. A republic is a government in which…",c:["Citizens elect representatives to govern","A king rules for life","Priests make all decisions","No laws exist"],a:0,e:"In the Roman Republic, elected officials such as consuls and senators governed."},
+ {t:2,type:"num",q:"In what year did Washington become the 42nd state?",a:1889,e:"Washington became a state on November 11, 1889."},
+ {t:2,type:"mc",q:"Which mountain is the highest peak in Washington State?",c:["Mount Rainier","Mount St. Helens","Mount Baker","Mount Olympus"],a:0,e:"Mount Rainier rises 14,410 feet and is visible from much of the Puget Sound region."},
+ {t:2,type:"mc",q:"The Tacoma Narrows Bridge connects Tacoma with…",c:["The Kitsap Peninsula (Gig Harbor area)","Seattle","Olympia","Vancouver Island"],a:0,e:"The bridge crosses the Tacoma Narrows to the Gig Harbor side of the Kitsap Peninsula."},
+ {t:2,type:"mc",q:"The prime meridian, 0° longitude, passes through…",c:["Greenwich, England","Washington, D.C.","Paris, France only","The equator only"],a:0,e:"Longitude is measured east or west of the prime meridian at Greenwich."},
+ {t:2,type:"mc",q:"Which branch of government interprets laws and decides if they follow the Constitution?",c:["Judicial","Legislative","Executive","State governors"],a:0,e:"The courts, headed by the Supreme Court, interpret laws."},
+ {t:2,type:"mc",q:"If demand for a product rises while supply stays the same, the price usually…",c:["Rises","Falls","Stays exactly the same","Becomes zero"],a:0,e:"When more people want a limited supply, buyers compete and prices tend to rise."},
+ {t:2,type:"mc",q:"A budget is…",c:["A plan for how to earn, spend, and save money","A type of tax","A bank building","A law about trade"],a:0,e:"Budgets help people and governments balance income and expenses."},
+ {t:2,type:"order",q:"Order these ancient civilizations by when they first arose, EARLIEST first.",items:["Sumer in Mesopotamia","Old Kingdom Egypt (pyramid age)","Classical Athens","Roman Empire under Augustus"],e:"Sumer arose around 3500–3000 BCE, Old Kingdom pyramids around 2600 BCE, Classical Athens in the 400s BCE, and Augustus became Rome's first emperor in 27 BCE."},
+ {t:2,type:"mc",q:"Civics is the study of…",c:["The rights and duties of citizens","Rocks and minerals","Ancient languages only","Weather patterns"],a:0,e:"Civics covers citizenship, government, and civic participation like voting and community service."},
+ {t:3,type:"mc",q:"The Fertile Crescent is associated with early farming and cities. It curves from the Persian Gulf to…",c:["The eastern Mediterranean","The Pacific Ocean","Southern Africa","Scandinavia"],a:0,e:"The Fertile Crescent arcs from the Persian Gulf through Mesopotamia to the eastern Mediterranean."},
+ {t:3,type:"mc",q:"The Rosetta Stone was important because it…",c:["Helped scholars decode Egyptian hieroglyphs","Was the first Roman law code","Showed the route to India","Listed Greek Olympic winners"],a:0,e:"It carried the same text in hieroglyphs, Demotic, and Greek, letting scholars decipher hieroglyphs."},
+ {t:3,type:"mc",q:"The caste system and the religion of Hinduism are most associated with which ancient civilization's region?",c:["India","Egypt","Rome","Mesopotamia"],a:0,e:"Hindu traditions and social divisions that developed into the caste system are rooted in ancient India."},
+ {t:3,type:"mc",q:"The Silk Road was important because it…",c:["Connected China with Central Asia, the Middle East, and Europe for trade and cultural exchange","Was a road built only inside Rome","Carried only silk to Egypt","Was a sea route around Africa"],a:0,e:"The Silk Road network moved goods, ideas, religions, and technologies across Asia and beyond."},
+ {t:3,type:"mc",q:"Checks and balances means…",c:["Each branch of government can limit the powers of the others","All branches have the same job","States check the weather","Only the President can vote"],a:0,e:"For example, the President can veto bills, and Congress can override vetoes."},
+ {t:3,type:"mc",q:"A point at 47°N, 122°W is most likely in…",c:["Washington State","Florida","Maine","Hawaii"],a:0,e:"The Puget Sound region, including Gig Harbor and Tacoma, is near 47°N, 122°W."},
+ {t:3,type:"mc",q:"The Cascade Range divides Washington into…",c:["A wetter western side and a drier eastern side","A northern island and southern island","Two equal deserts","Coastal plains only"],a:0,e:"Moist Pacific air drops rain on the west side; the east side lies in the rain shadow and is much drier."},
+ {t:3,type:"num",q:"A student earns $40 and budgets: $10 savings, $18 supplies, and the rest for fun. How many dollars are left for fun?",a:12,e:"40 − 10 − 18 = $12."},
+ {t:3,type:"mc",q:"In 1980, which Washington volcano erupted violently?",c:["Mount St. Helens","Mount Rainier","Mount Olympus","Mount Constitution"],a:0,e:"Mount St. Helens erupted on May 18, 1980, in the largest volcanic eruption in the contiguous U.S. in recorded history."},
+ {t:3,type:"mc",q:"Lewis and Clark's expedition reached the Pacific Ocean in…",c:["1805","1776","1889","1620"],a:0,e:"The Corps of Discovery reached the Pacific near the Columbia River in November 1805."},
+ {t:3,type:"order",q:"Order these steps of how a federal bill becomes law.",items:["A bill is introduced in the House or Senate","Committees study and may change the bill","Both the House and Senate pass the same version","The President signs it (or Congress overrides a veto)"],e:"A bill must pass both chambers in identical form before going to the President."},
+ {t:1,type:"mc",q:"Which direction is at the top of most maps?",c:["North","South","East","West"],a:0,e:"Most maps are oriented with north at the top; a compass rose shows directions."},
+ {t:2,type:"mc",q:"The executive branch of the U.S. government is led by the…",c:["President","Chief Justice","Speaker of the House","Senate only"],a:0,e:"The President leads the executive branch, which carries out and enforces laws."},
+ {t:2,type:"mc",q:"Which Native peoples have lived for thousands of years around Puget Sound, including near Gig Harbor?",c:["Coast Salish peoples, such as the Puyallup and Suquamish","The Inca","The Iroquois","The Aztec"],a:0,e:"Coast Salish peoples, including the Puyallup, Suquamish, and others, are the original inhabitants of the Puget Sound region."},
+ {t:3,type:"num",q:"How many amendments are in the Bill of Rights?",a:10,e:"The Bill of Rights is the first 10 amendments."},
+ {t:1,type:"mc",q:"A globe's equator divides Earth into the…",c:["Northern and Southern Hemispheres","Eastern and Western Hemispheres only","Oceans and continents","Time zones"],a:0,e:"The equator is 0° latitude and separates north from south."}
+],
+ela: [
+ {t:1,type:"mc",q:"The Greek root \"bio\" means…",c:["Life","Earth","Water","Sound"],a:0,e:"Biology is the study of life; biography is the story of a life."},
+ {t:1,type:"mc",q:"The root \"geo\" means…",c:["Earth","Write","Light","Time"],a:0,e:"Geography and geology both relate to the Earth."},
+ {t:1,type:"mc",q:"The Latin root \"port\" means…",c:["Carry","See","Hear","Write"],a:0,e:"Transport, portable, and export all involve carrying."},
+ {t:1,type:"mc",q:"\"The classroom was a zoo\" is an example of a…",c:["Metaphor","Simile","Alliteration","Hyperbole only"],a:0,e:"A metaphor compares two things directly without \"like\" or \"as.\""},
+ {t:1,type:"mc",q:"\"Her smile was as bright as the sun\" is a…",c:["Simile","Metaphor","Personification","Idiom"],a:0,e:"A simile compares using \"like\" or \"as.\""},
+ {t:1,type:"mc",q:"In \"The wind whispered through the trees,\" the wind is given a human action. This is…",c:["Personification","Onomatopoeia","A simile","Alliteration"],a:0,e:"Personification gives human traits to nonhuman things."},
+ {t:1,type:"mc",q:"Which word is an adjective in: \"The brave wrestler won\"?",c:["brave","wrestler","won","The"],a:0,e:"Adjectives describe nouns; \"brave\" describes the wrestler."},
+ {t:1,type:"mc",q:"Which word is a verb?",c:["sprint","quick","quickly","sprinter"],a:0,e:"A verb shows action or state of being. \"Sprint\" is an action."},
+ {t:1,type:"mc",q:"Which sentence is punctuated correctly?",c:["After practice, Easton ate dinner.","After practice Easton, ate dinner.","After, practice Easton ate dinner.","After practice Easton ate, dinner."],a:0,e:"Use a comma after an introductory phrase."},
+ {t:1,type:"mc",q:"An author's purpose is usually to…",c:["Persuade, inform, or entertain","Only sell books","Confuse the reader","List page numbers"],a:0,e:"The three main purposes are persuade, inform, and entertain (PIE)."},
+ {t:1,type:"mc",passage:"Maya packed her goggles, checked the lane clock twice, and stretched her arms. Her coach gave a thumbs-up from the deck.",q:"What can you infer about Maya?",c:["She is preparing for a swim race","She is going to a movie","She is cooking dinner","She is studying for a test"],a:0,e:"Goggles, lanes, and a coach on the deck suggest a swimming competition."},
+ {t:1,type:"mc",q:"The main idea of a passage is…",c:["The most important point the author makes","The first word","A minor detail","The title font"],a:0,e:"Supporting details explain or prove the main idea."},
+ {t:2,type:"mc",q:"The root \"tele\" means…",c:["Far","Small","Many","Self"],a:0,e:"Telephone, telescope, and television all involve distance."},
+ {t:2,type:"mc",q:"The Latin root \"scrib\" / \"script\" means…",c:["Write","Break","Build","See"],a:0,e:"Describe, scribble, and manuscript relate to writing."},
+ {t:2,type:"mc",q:"\"I've told you a million times!\" is an example of…",c:["Hyperbole","Understatement","Simile","Alliteration"],a:0,e:"Hyperbole is exaggeration for emphasis."},
+ {t:2,type:"mc",q:"\"Peter Piper picked a peck of pickled peppers\" uses…",c:["Alliteration","Metaphor","Irony","Flashback"],a:0,e:"Alliteration repeats the same beginning sound."},
+ {t:2,type:"mc",q:"Which sentence uses \"their\" correctly?",c:["The team wore their new jerseys.","The team wore there new jerseys.","The team wore they're new jerseys.","The team wore they new jerseys."],a:0,e:"\"Their\" shows possession; \"there\" is a place; \"they're\" means \"they are.\""},
+ {t:2,type:"mc",q:"Which word is an adverb in: \"She answered quickly\"?",c:["quickly","She","answered","none"],a:0,e:"Adverbs often end in -ly and describe how an action happens."},
+ {t:2,type:"mc",q:"Which sentence is a compound sentence joined correctly?",c:["I wanted to play, but it started to rain.","I wanted to play but, it started to rain.","I wanted to play, but, it started to rain.","I wanted to play but it, started to rain."],a:0,e:"Use a comma before a coordinating conjunction (such as but) that joins two independent clauses."},
+ {t:2,type:"mc",passage:"Recycling bins at school used to overflow with trash mixed in. After a student committee added picture labels and gave short classroom talks, contamination dropped. By spring, most bins held only recyclable items.",q:"What is the main idea?",c:["Labels and talks helped students recycle correctly","Bins are expensive","Spring is the best season","Trash should be thrown anywhere"],a:0,e:"The passage explains a problem and how labels and talks improved recycling."},
+ {t:2,type:"mc",passage:"Recycling bins at school used to overflow with trash mixed in. After a student committee added picture labels and gave short classroom talks, contamination dropped. By spring, most bins held only recyclable items.",q:"What text structure best describes this passage?",c:["Problem and solution","Compare and contrast","Chronological biography of one person","Question and answer list"],a:0,e:"It presents a problem (contaminated bins) and the solution (labels and talks)."},
+ {t:2,type:"mc",q:"A text that explains how to build a birdhouse step by step most likely uses which structure?",c:["Sequence / chronological order","Compare and contrast","Cause only","Opinion"],a:0,e:"How-to texts follow steps in order."},
+ {t:2,type:"mc",q:"A brochure urging families to wear bike helmets is mainly meant to…",c:["Persuade","Entertain","Describe a fictional story","List dictionary definitions"],a:0,e:"The goal is to convince readers to take an action, so the purpose is to persuade."},
+ {t:2,type:"mc",q:"Which is the best evidence to support the claim \"Daily reading improves vocabulary\"?",c:["A study showing students who read 20 minutes daily learned more new words","A friend's favorite book cover","A list of library hours","A picture of a bookshelf"],a:0,e:"Strong evidence is relevant data or facts that directly support the claim."},
+ {t:2,type:"order",q:"Order the parts of a strong argument paragraph.",items:["State the claim","Give a reason","Support the reason with evidence","Explain how the evidence supports the claim","Write a concluding sentence"],e:"Claim → reason → evidence → explanation → conclusion."},
+ {t:3,type:"mc",q:"The root \"chron\" means…",c:["Time","Color","Sound","Heat"],a:0,e:"Chronological, chronicle, and synchronize relate to time."},
+ {t:3,type:"mc",q:"The root \"aud\" means…",c:["Hear","See","Speak","Walk"],a:0,e:"Audio, audience, and audible relate to hearing."},
+ {t:3,type:"mc",q:"The prefix \"bene\" means…",c:["Good","Bad","Before","Against"],a:0,e:"Benefit and benevolent mean something good. \"Mal\" means bad."},
+ {t:3,type:"mc",q:"\"The silence was deafening\" is an example of…",c:["Oxymoron","Simile","Alliteration","Onomatopoeia"],a:0,e:"An oxymoron combines contradictory terms, like \"deafening silence.\""},
+ {t:3,type:"mc",passage:"Jordan stared at the chessboard. His opponent had barely moved in ten minutes, yet Jordan's pieces were scattered and his king was boxed in. He sighed and tipped his king over.",q:"What can you infer?",c:["Jordan is resigning because he is losing","Jordan just won the game","Jordan is setting up a new board to start","Jordan is teaching a class"],a:0,e:"Scattered pieces, a boxed-in king, and tipping the king over signal defeat and resignation."},
+ {t:3,type:"mc",passage:"Some people say homework should be banned. But short, meaningful practice helps students remember what they learned. A review of studies found that moderate homework is linked to better achievement in middle school, especially when feedback is given. Homework should be improved, not eliminated.",q:"What is the author's claim?",c:["Homework should be improved, not eliminated","Homework should be banned","Homework never helps","Studies are useless"],a:0,e:"The last sentence states the author's position directly."},
+ {t:3,type:"mc",passage:"Some people say homework should be banned. But short, meaningful practice helps students remember what they learned. A review of studies found that moderate homework is linked to better achievement in middle school, especially when feedback is given. Homework should be improved, not eliminated.",q:"Which sentence is evidence rather than opinion?",c:["A review of studies found that moderate homework is linked to better achievement in middle school","Homework should be improved, not eliminated","Some people say homework should be banned.","Practice is meaningful."],a:0,e:"The review of studies reports findings, which serve as evidence. The others are opinions or positions."},
+ {t:3,type:"mc",q:"Which sentence has correct subject-verb agreement?",c:["The list of winners is on the board.","The list of winners are on the board.","The list of winners were on the board.","The list of winners be on the board."],a:0,e:"The subject is \"list\" (singular), so the verb is \"is.\" \"Of winners\" is a phrase."},
+ {t:3,type:"mc",q:"Which sentence uses an apostrophe correctly?",c:["The dogs' leashes were tangled. (more than one dog)","The dog's are barking.","Its' a sunny day.","The dog leash's were tangled."],a:0,e:"For plural nouns ending in s, add only an apostrophe: dogs'."},
+ {t:3,type:"mc",q:"An author compares two sports by showing how they are alike and different. The text structure is…",c:["Compare and contrast","Sequence","Problem and solution","Cause and effect only"],a:0,e:"Compare-and-contrast structure organizes similarities and differences."},
+ {t:3,type:"mc",q:"Which transition best signals a cause-and-effect relationship?",c:["As a result","For example of contrast","Meanwhile in a list","On the other hand only"],a:0,e:"\"As a result,\" \"therefore,\" and \"consequently\" signal effects."},
+ {t:3,type:"order",q:"Order these events as they would appear in a chronological narrative.",items:["The alarm rang at 6 a.m.","She ate breakfast and packed her bag","She walked to the bus stop","The bus arrived and she rode to school"],e:"Chronological order follows time from earliest to latest."},
+ {t:1,type:"mc",q:"A noun is a word that names a…",c:["Person, place, thing, or idea","Action","Description of a verb","Joining word"],a:0,e:"Examples: teacher, Gig Harbor, robot, courage."},
+ {t:2,type:"mc",q:"Which word means \"to carry across\" based on its roots trans (across) and port (carry)?",c:["Transport","Report","Portable","Importantly"],a:0,e:"Trans- means across and -port means carry."},
+ {t:3,type:"mc",passage:"The old lighthouse had not shone in years. Salt crusted its windows, and gulls nested on the railing. Still, every evening, Mr. Alvarez climbed the spiral stairs to polish the great lens, as if the ships might return tomorrow.",q:"What tone does the passage most create?",c:["Quiet dedication mixed with sadness","Excitement and celebration","Anger and revenge","Humor and silliness"],a:0,e:"The abandoned lighthouse and the faithful polishing suggest gentle sadness and devotion."},
+ {t:1,type:"mc",q:"Which punctuation mark ends a question?",c:["Question mark","Period","Comma","Apostrophe"],a:0,e:"Questions end with a question mark."},
+ {t:2,type:"mc",q:"\"Break a leg\" meaning \"good luck\" is an…",c:["Idiom","Simile","Acronym","Prefix"],a:0,e:"An idiom's meaning is different from the literal meaning of its words."}
 ]
 };
 const TOPICS = {
   code:{name:"Code Logic",icon:"💻",color:"#38d6ff",desc:"Variables, loops, conditionals, boolean logic, debugging, algorithms"},
   robo:{name:"Robotics",icon:"🤖",color:"#9b7bff",desc:"Sensors, actuators, gears, feedback loops, paths & coordinates"},
   elec:{name:"Electronics",icon:"⚡",color:"#ffc857",desc:"Circuits, Ohm's law, series/parallel, LEDs, binary & logic gates"},
-  data:{name:"Data & Patterns",icon:"📊",color:"#3ee08f",desc:"Sequences, graphs, mean/median/mode, probability, ratios, binary"}
+  data:{name:"Data & Patterns",icon:"📊",color:"#3ee08f",desc:"Sequences, graphs, mean/median/mode, probability, ratios, binary"},
+  math:{name:"Math",icon:"➗",color:"#ff7ab8",desc:"Ratios, percents, fractions, negatives, equations, inequalities, geometry, stats",group:"core"},
+  sci:{name:"Science",icon:"🔬",color:"#5eead4",desc:"Cells, body systems, matter, energy & forces, Earth systems, space, ecosystems",group:"core"},
+  soc:{name:"Social Studies",icon:"🌍",color:"#fbbf24",desc:"Ancient civilizations, geography, U.S. government, economics, civics, Washington State",group:"core"},
+  ela:{name:"English & Reading",icon:"📖",color:"#c4b5fd",desc:"Roots & vocabulary, figurative language, grammar, passages, text structure, argument",group:"core"}
 };
-const TOPIC_KEYS = ["code","robo","elec","data"];
+const TOPIC_KEYS = ["code","robo","elec","data","math","sci","soc","ela"];
+const STEM_KEYS = ["code","robo","elec","data"];
+const CORE_KEYS = ["math","sci","soc","ela"];
 
 /* ===================== STATE ===================== */
 const SAVE_KEY = "eastonStemCommand.v2";
@@ -557,7 +749,7 @@ function banner(title, lines, btnText){
 /* ===================== HOME ===================== */
 function renderHome(){
   $("hello").textContent = "Welcome, Commander " + S.name;
-  $("topicGrid").innerHTML = TOPIC_KEYS.map(k=>{
+  const card = k=>{
     const t = TOPICS[k], st = S.topics[k], ml = masteryLevel(k);
     const acc = st.answered ? Math.round(st.correct/st.answered*100) : 0;
     const into = st.correct % 6;
@@ -566,8 +758,10 @@ function renderHome(){
       '<div class="small" style="margin-top:8px">Mastery <b>Lv '+ml+'</b> · '+st.correct+' correct · '+acc+'% accuracy</div>' +
       '<div class="mbar"><i style="width:'+(into/6*100)+'%"></i></div>' +
       '<div class="note">'+BANK[k].length+' questions in bank</div></button>';
-  }).join("");
-  document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>startQuiz(b.dataset.topic));
+  };
+  $("topicGrid").innerHTML = STEM_KEYS.map(card).join("");
+  $("topicGridCore").innerHTML = CORE_KEYS.map(card).join("");
+  document.querySelectorAll(".topic[data-topic]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.topic));
   $("rankList").innerHTML = RANKS.map(([lv,n])=>"Lv "+lv+": <b>"+n+"</b>").join(" · ");
   const l = level();
   if(l >= PRESTIGE_LEVEL){
@@ -590,6 +784,8 @@ function doPrestige(){
   banner("PRESTIGE "+S.prestige+"!", ["You earned a Prestige star.","XP boost is now ×"+prestigeMult().toFixed(2)+".","Back to Level 1 — go earn it again!"], "Let's go");
 }
 $("btnMixed").onclick = ()=>startQuiz("mixed");
+$("btnMixedStem").onclick = ()=>startQuiz("mixedstem");
+$("btnMixedCore").onclick = ()=>startQuiz("mixedcore");
 
 /* ===================== QUIZ ===================== */
 let Q = null; // {topic, queue, current, answeredCount, order}
@@ -603,7 +799,8 @@ function tierWeights(){
 }
 function pickTier(){ const w = tierWeights(); const r = Math.random(); if(r < w[0]) return 1; if(r < w[0]+w[1]) return 2; return 3; }
 function pickQuestion(topic){
-  const k = topic === "mixed" ? TOPIC_KEYS[Math.floor(Math.random()*4)] : topic;
+  const topicPool = topic === "mixed" ? TOPIC_KEYS : topic === "mixedstem" ? STEM_KEYS : topic === "mixedcore" ? CORE_KEYS : null;
+  const k = topicPool ? topicPool[Math.floor(Math.random()*topicPool.length)] : topic;
   const bank = BANK[k];
   const tier = pickTier();
   recentIds[k] = recentIds[k] || [];
@@ -626,12 +823,14 @@ function nextQuestion(){
   const pick = pickQuestion(Q.topic);
   Q.cur = pick; Q.done = false; Q.n++;
   const q = pick.q, t = TOPICS[pick.k];
-  $("quizTopic").textContent = t.icon + " " + t.name + (Q.topic==="mixed" ? " (Mixed)" : "");
+  $("quizTopic").textContent = t.icon + " " + t.name + (String(Q.topic).startsWith("mixed") ? " (Mixed)" : "");
   $("quizTier").textContent = ["","Tier 1 · Core","Tier 2 · Skilled","Tier 3 · Elite"][q.t];
   $("quizTier").className = "tag t"+q.t;
   $("quizType").textContent = {mc:"Multiple choice",num:"Type the answer",order:"Put in order"}[q.type];
   $("quizCount").textContent = "Q" + Q.n;
   $("qPrompt").textContent = q.q;
+  $("qPassage").classList.toggle("hidden", !q.passage);
+  $("qPassage").textContent = q.passage || "";
   $("qCode").classList.toggle("hidden", !q.code);
   $("qCode").textContent = q.code || "";
   $("feedback").className = "feedback";
@@ -691,9 +890,12 @@ function answerMC(ci){
 function answerNum(){
   if(Q.done) return;
   const q = Q.cur.q;
-  const raw = $("numAns").value.trim().replace(/,/g,"");
-  if(raw === "" || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(raw)){ toast("Type a number first"); return; }
-  const val = Number(raw);
+  const raw = $("numAns").value.trim().replace(/,/g,"").replace(/[−–]/g,"-");
+  let val;
+  const frac = raw.match(/^([-+]?\d+\.?\d*)\s*\/\s*([-+]?\d+\.?\d*)$/);
+  if(frac && Number(frac[2]) !== 0){ val = Number(frac[1]) / Number(frac[2]); }
+  else if(raw !== "" && /^[-+]?(\d+\.?\d*|\.\d+)$/.test(raw)){ val = Number(raw); }
+  else { toast("Type a number (fractions like 3/2 are OK)"); return; }
   const ok = Math.abs(val - q.a) < 0.011;
   $("numAns").disabled = true; $("numSubmit").disabled = true;
   finish(ok, "Answer: " + q.a);
